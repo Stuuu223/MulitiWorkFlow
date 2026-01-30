@@ -178,7 +178,7 @@
             },
             '方朔天子': {
                 path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/5、《方朔天子系列漫画作品》何劲豪',
-                chapters: ['第一话（已去水印）', '第二话（已去水印）', '第3话', '第4话', '第5话'],
+                chapters: ['第一话（已去水印）', '第二话（已去水印）', '第3话', '第4话', '第5话', '第6话', '第7话'],
                 cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/5、《方朔天子系列漫画作品》何劲豪/方朔天子-主图.jpg'
             },
             '蒙的英雄之路': {
@@ -187,9 +187,9 @@
                 cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/7、《蒙的英雄之路系列漫画作品》汪蓉/封面.jpg'
             },
             '无形师兄': {
-                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/19、《无形师兄系列漫画作品》张梓贤',
-                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
-                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/19、《无形师兄系列漫画作品》张梓贤/无形师兄 - 主图.jpg'
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/19、《无形师兄系列漫画作品》张梓贤/19、《无形师兄系列漫画作品》张梓贤(1)',
+                chapters: ['第一话OK', '第二话OK', '第三话OK', '第四话OK', '第五话OK', '第六话OK', '第七话OK', '第八话OK'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/19、《无形师兄系列漫画作品》张梓贤/19、《无形师兄系列漫画作品》张梓贤(1)/无形师兄 - 主图.jpg'
             }
         };
 
@@ -215,23 +215,16 @@
             document.getElementById('mangaTitle').textContent = currentWork + '系列漫画作品';
             document.getElementById('chapterTitle').textContent = manga.chapters[currentChapter - 1];
 
-            const chapterPath = `${manga.path}/${manga.chapters[currentChapter - 1]}`;
+            const chapterPath = encodeURI(`${manga.path}/${manga.chapters[currentChapter - 1]}`);
 
-            // 尝试获取该章节的图片数量
-            // 这里需要根据实际的图片文件名来生成页面列表
-            // 由于无法在前端获取目录内容，我们先尝试常见的图片数量范围
-            // 然后在渲染时检测图片是否存在
-            const totalPagesPerChapter = 40; // 假设最多40页
+            // 为确保兼容性，我们尝试加载前10页
+            const maxPagesPerChapter = 10; // 先尝试10页
             pages = [];
-            
-            // 动态检测实际页数
-            for (let i = 1; i <= totalPagesPerChapter; i++) {
+            for (let i = 1; i <= maxPagesPerChapter; i++) {
                 pages.push(`${chapterPath}/${i}.jpg`);
             }
 
-            // 过滤掉不存在的图片（可以通过预加载检测）
-            // 在实际应用中，这些信息应该通过后端API获取
-            totalPages = pages.length;
+            totalPages = maxPagesPerChapter;
             currentPage = 1;
             renderPages();
         }
@@ -260,41 +253,32 @@
                     if (pageNum <= 3) {
                         this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
                     } else {
-                        // 对于付费页，即使加载失败也显示付费遮罩
+                        // 对于付费页，即使加载失败也使用占位图并准备添加付费遮罩
                         this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
-                        
-                        // 添加付费遮罩
-                        const overlay = document.createElement('div');
-                        overlay.className = 'page-overlay';
-                        overlay.innerHTML = `
-                            <div class="locked-content">
-                                <div class="lock-icon">🔒</div>
-                                <p>本章剩余内容需要付费解锁</p>
-                                <button class="btn btn-primary" onclick="showPayModal()">立即解锁</button>
-                            </div>
-                        `;
-                        pageDiv.appendChild(overlay);
                     }
                 };
 
                 // 处理图片加载成功的情况
                 img.onload = function() {
-                    if (pageNum > 3) { // 付费页面
-                        // 添加付费遮罩
-                        const overlay = document.createElement('div');
-                        overlay.className = 'page-overlay';
-                        overlay.innerHTML = `
-                            <div class="locked-content">
-                                <div class="lock-icon">🔒</div>
-                                <p>本章剩余内容需要付费解锁</p>
-                                <button class="btn btn-primary" onclick="showPayModal()">立即解锁</button>
-                            </div>
-                        `;
-                        pageDiv.appendChild(overlay);
-                    }
+                    // 图片加载成功，无需额外操作
                 };
 
                 pageDiv.appendChild(img);
+                
+                // 如果是付费页面（超过试看页数），添加付费遮罩
+                if (pageNum > 3) {
+                    const overlay = document.createElement('div');
+                    overlay.className = 'page-overlay';
+                    overlay.innerHTML = `
+                        <div class="locked-content">
+                            <div class="lock-icon">🔒</div>
+                            <p>本章剩余内容需要付费解锁</p>
+                            <button class="btn btn-primary" onclick="showPayModal()">立即解锁</button>
+                        </div>
+                    `;
+                    pageDiv.appendChild(overlay);
+                }
+                
                 content.appendChild(pageDiv);
             }
 
