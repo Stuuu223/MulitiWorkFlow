@@ -177,9 +177,9 @@
                 cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/18、《三落世缘系列漫画作品》黄洁莹/三落世缘 - 主图.jpg'
             },
             '方朔天子': {
-                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/5、《方朔天子系列漫画作品》何劲豪',
-                chapters: ['第一话（已去水印）', '第二话（已去水印）', '第3话', '第4话', '第5话', '第6话', '第7话'],
-                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/5、《方朔天子系列漫画作品》何劲豪/方朔天子-主图.jpg'
+                path: 'comics/m12',
+                chapters: ['c1', 'c2', 'c3', 'c4', 'c5'],
+                cover: 'comics/m12/cover.jpg'
             },
             '蒙的英雄之路': {
                 path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/7、《蒙的英雄之路系列漫画作品》汪蓉',
@@ -236,15 +236,24 @@
 
             // 为当前漫画获取正确的路径
             const manga = mangaData[currentWork];
-            const chapterPath = `${manga.path}/${manga.chapters[currentChapter - 1]}`;
+            // 使用encodeURIComponent对路径进行编码，确保中文字符正确处理
+            const chapterPath = encodeURIComponent(`${manga.path}/${manga.chapters[currentChapter - 1]}`).replace(/%2F/g, '/');
 
             // 尝试加载前10页（前3页为试看）
             for (let pageNum = 1; pageNum <= 10; pageNum++) {
                 const pageDiv = document.createElement('div');
                 pageDiv.className = 'manga-page';
 
+                // 使用完整路径并确保正确编码
+                const fullImagePath = `${chapterPath}/${pageNum}.jpg`;
                 const img = document.createElement('img');
-                img.src = `${chapterPath}/${pageNum}.jpg`;
+                // 对整个图片URL进行编码处理
+                try {
+                    img.src = encodeURI(`${manga.path}/${manga.chapters[currentChapter - 1]}/${pageNum}.jpg`);
+                } catch (e) {
+                    // 如果编码失败，使用原始路径
+                    img.src = `${manga.path}/${manga.chapters[currentChapter - 1]}/${pageNum}.jpg`;
+                }
                 img.alt = `第${pageNum}页`;
                 
                 // 处理图片加载失败的情况
