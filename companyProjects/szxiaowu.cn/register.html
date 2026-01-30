@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 深圳市晓悟智能有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+                
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="manga.html">漫画作品</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 注册页面 -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <h2>用户注册</h2>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="username">用户名</label>
+                            <input type="text" id="username" name="username" required placeholder="请输入用户名（3-20个字符）">
+                            <div class="error-message" id="usernameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">密码</label>
+                            <input type="password" id="password" name="password" required placeholder="请输入密码（6-20个字符）">
+                            <div class="error-message" id="passwordError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">确认密码</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="请再次输入密码">
+                            <div class="error-message" id="confirmPasswordError"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">注册</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>已有账号？<a href="login.html">立即登录</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>公司信息</h4>
+                    <p>深圳市晓悟智能有限公司</p>
+                    <p>备案号：粤ICP备2024076613号-8</p>
+                    <p>地址：深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="service-agreement.html">服务协议</a></li>
+                        <li><a href="privacy-policy.html">隐私政策</a></li>
+                        <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                        <li><a href="minor-protection.html">未成年保护</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>外部链接</h4>
+                    <ul>
+                        <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                        <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 深圳市晓悟智能有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 检查登录状态
+        checkLoginStatus();
+
+        // 如果已登录，自动跳转到首页
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        if (isLoggedIn) {
+            window.location.href = 'index.html';
+        }
+
+        // 处理注册
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // 清空错误信息
+            document.getElementById('usernameError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+            document.getElementById('confirmPasswordError').textContent = '';
+
+            // 验证用户名
+            if (!username) {
+                document.getElementById('usernameError').textContent = '请输入用户名';
+                return;
+            }
+            if (username.length < 3 || username.length > 20) {
+                document.getElementById('usernameError').textContent = '用户名长度应为3-20个字符';
+                return;
+            }
+
+            // 验证密码
+            if (!password) {
+                document.getElementById('passwordError').textContent = '请输入密码';
+                return;
+            }
+            if (password.length < 6 || password.length > 20) {
+                document.getElementById('passwordError').textContent = '密码长度应为6-20个字符';
+                return;
+            }
+
+            // 验证确认密码
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = '两次输入的密码不一致';
+                return;
+            }
+
+            // 检查用户名是否已存在
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const existingUser = users.find(u => u.username === username);
+
+            if (existingUser) {
+                document.getElementById('usernameError').textContent = '用户名已存在';
+                return;
+            }
+
+            // 检查localStorage是否可用
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+            } catch (e) {
+                alert('您的浏览器不支持此功能');
+                return;
+            }
+
+            // 注册成功
+            users.push({
+                username: username,
+                password: password
+            });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            showToast('注册成功！即将跳转到登录页面...');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        }
+
+        // 提示信息
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漫画阅读 - 深圳市晓悟智能有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+                
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="manga.html">漫画作品</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 阅读器 -->
+    <section class="reader-section">
+        <div class="container">
+            <div class="reader-header">
+                <div class="reader-title">
+                    <h2 id="mangaTitle">加载中...</h2>
+                    <span id="chapterTitle">加载中...</span>
+                </div>
+                <div class="reader-controls">
+                    <button class="btn btn-secondary" onclick="goBack()">返回作品页</button>
+                    <button class="btn btn-secondary" onclick="previousChapter()">上一话</button>
+                    <button class="btn btn-secondary" onclick="nextChapter()">下一话</button>
+                </div>
+            </div>
+
+            <div class="reader-content" id="readerContent">
+                <div class="loading">正在加载漫画...</div>
+            </div>
+
+            <div class="reader-footer">
+                <div class="reader-navigation">
+                    <button class="btn btn-secondary" onclick="previousChapter()">上一话</button>
+                    <div class="page-info">
+                        <span id="currentPage">1</span> / <span id="totalPages">0</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="nextChapter()">下一话</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 付费解锁弹窗 -->
+    <div class="modal" id="payModal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closePayModal()">&times;</span>
+            <h3>解锁完整章节</h3>
+            <p>本章剩余内容需要付费解锁，试看已结束。</p>
+            <div class="unlock-options">
+                <button class="btn btn-primary" onclick="goToRecharge()">前往充值</button>
+                <button class="btn btn-secondary" onclick="closePayModal()">继续试看</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>公司信息</h4>
+                    <p>深圳市晓悟智能有限公司</p>
+                    <p>备案号：粤ICP备2024076613号-8</p>
+                    <p>地址：深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="service-agreement.html">服务协议</a></li>
+                        <li><a href="privacy-policy.html">隐私政策</a></li>
+                        <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                        <li><a href="minor-protection.html">未成年保护</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>外部链接</h4>
+                    <ul>
+                        <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                        <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 深圳市晓悟智能有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 检查登录状态
+        checkLoginStatus();
+
+        // 漫画数据配置
+        const mangaData = {
+            '心狐女友': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这三个放在网站前面/22、《心狐女友系列漫画作品》郭可欣',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这三个放在网站前面/22、《心狐女友系列漫画作品》郭可欣/心狐女友 - 主图.jpg'
+            },
+            '星韵魔法': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这三个放在网站前面/23、《星韵魔法系列漫画作品》郭可欣',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这三个放在网站前面/23、《星韵魔法系列漫画作品》郭可欣/1.jpg'
+            },
+            '我的黑猫老六': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这三个放在网站前面/24、《我的黑猫老六系列漫画作品》郭可欣',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这三个放在网站前面/24、《我的黑猫老六系列漫画作品》郭可欣/我的黑猫老六 - 主图.jpg'
+            },
+            '宝殿大虾': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/1、《宝殿大虾系列漫画作品》何劲豪',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/1、《宝殿大虾系列漫画作品》何劲豪/宝殿大虾-主图.jpg'
+            },
+            '那心的向往': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/10、《那心的向往系列漫画作品》汪蓉',
+                chapters: ['第一话', '第二话', '第三话', '第4话', '第5话', '第6话', '第7话', '第8话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/10、《那心的向往系列漫画作品》汪蓉/那心的向往-主图.jpg'
+            },
+            '胖侠熊': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/11、《胖侠熊系列漫画作品》何亮',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话', '第七话', '第八话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/11、《胖侠熊系列漫画作品》何亮/封面.jpg'
+            },
+            '五行学堂': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/13、《五行学堂系列漫画作品》陈旭东',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话', '第七话', '第八话', '第九话', '第十话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/13、《五行学堂系列漫画作品》陈旭东/封面.jpg'
+            },
+            '超能叠影': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/15、《超能叠影系列漫画作品》杨嘉卓',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/15、《超能叠影系列漫画作品》杨嘉卓/超能叠影 - 主图.jpg'
+            },
+            '方天化羽': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/16、《方天化羽系列漫画作品》杨嘉卓',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/16、《方天化羽系列漫画作品》杨嘉卓/方天化羽 - 主图.jpg'
+            },
+            '阡心不离': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/17、《阡心不离系列漫画作品》黄洁莹',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/17、《阡心不离系列漫画作品》黄洁莹/阡心不离 - 主图.jpg'
+            },
+            '三落世缘': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/18、《三落世缘系列漫画作品》黄洁莹',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/18、《三落世缘系列漫画作品》黄洁莹/三落世缘 - 主图.jpg'
+            },
+            '方朔天子': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/5、《方朔天子系列漫画作品》何劲豪',
+                chapters: ['第一话（已去水印）', '第二话（已去水印）', '第3话', '第4话', '第5话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/5、《方朔天子系列漫画作品》何劲豪/方朔天子-主图.jpg'
+            },
+            '蒙的英雄之路': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/7、《蒙的英雄之路系列漫画作品》汪蓉',
+                chapters: ['第1话', '第2话', '第3话', '第4话', '第5话', '第6话', '第7话', '第8话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/7、《蒙的英雄之路系列漫画作品》汪蓉/封面.jpg'
+            },
+            '无形师兄': {
+                path: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/19、《无形师兄系列漫画作品》张梓贤',
+                chapters: ['第一话', '第二话', '第三话', '第四话', '第五话', '第六话'],
+                cover: '深圳市晓悟智能有限公司--动漫版权/这些放在网站后面/19、《无形师兄系列漫画作品》张梓贤/无形师兄 - 主图.jpg'
+            }
+        };
+
+        let currentWork = '';
+        let currentChapter = 0;
+        let currentPage = 0;
+        let totalPages = 0;
+        let pages = [];
+
+        // 获取URL参数
+        const urlParams = new URLSearchParams(window.location.search);
+        currentWork = urlParams.get('work') || '心狐女友';
+        currentChapter = parseInt(urlParams.get('chapter')) || 1;
+
+        // 加载漫画
+        function loadManga() {
+            const manga = mangaData[currentWork];
+            if (!manga) {
+                document.getElementById('readerContent').innerHTML = '<div class="error">漫画不存在</div>';
+                return;
+            }
+
+            document.getElementById('mangaTitle').textContent = currentWork + '系列漫画作品';
+            document.getElementById('chapterTitle').textContent = manga.chapters[currentChapter - 1];
+
+            const chapterPath = `${manga.path}/${manga.chapters[currentChapter - 1]}`;
+
+            // 尝试获取该章节的图片数量
+            // 这里需要根据实际的图片文件名来生成页面列表
+            // 由于无法在前端获取目录内容，我们先尝试常见的图片数量范围
+            // 然后在渲染时检测图片是否存在
+            const totalPagesPerChapter = 40; // 假设最多40页
+            pages = [];
+            
+            // 动态检测实际页数
+            for (let i = 1; i <= totalPagesPerChapter; i++) {
+                pages.push(`${chapterPath}/${i}.jpg`);
+            }
+
+            // 过滤掉不存在的图片（可以通过预加载检测）
+            // 在实际应用中，这些信息应该通过后端API获取
+            totalPages = pages.length;
+            currentPage = 1;
+            renderPages();
+        }
+
+        // 渲染页面
+        function renderPages() {
+            const content = document.getElementById('readerContent');
+            content.innerHTML = '';
+
+            // 为当前漫画获取正确的路径
+            const manga = mangaData[currentWork];
+            const chapterPath = `${manga.path}/${manga.chapters[currentChapter - 1]}`;
+
+            // 尝试加载前10页（前3页为试看）
+            for (let pageNum = 1; pageNum <= 10; pageNum++) {
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'manga-page';
+
+                const img = document.createElement('img');
+                img.src = `${chapterPath}/${pageNum}.jpg`;
+                img.alt = `第${pageNum}页`;
+                
+                // 处理图片加载失败的情况
+                img.onerror = function() {
+                    // 对于前3页，如果加载失败，使用占位图
+                    if (pageNum <= 3) {
+                        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
+                    } else {
+                        // 对于付费页，即使加载失败也显示付费遮罩
+                        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
+                        
+                        // 添加付费遮罩
+                        const overlay = document.createElement('div');
+                        overlay.className = 'page-overlay';
+                        overlay.innerHTML = `
+                            <div class="locked-content">
+                                <div class="lock-icon">🔒</div>
+                                <p>本章剩余内容需要付费解锁</p>
+                                <button class="btn btn-primary" onclick="showPayModal()">立即解锁</button>
+                            </div>
+                        `;
+                        pageDiv.appendChild(overlay);
+                    }
+                };
+
+                // 处理图片加载成功的情况
+                img.onload = function() {
+                    if (pageNum > 3) { // 付费页面
+                        // 添加付费遮罩
+                        const overlay = document.createElement('div');
+                        overlay.className = 'page-overlay';
+                        overlay.innerHTML = `
+                            <div class="locked-content">
+                                <div class="lock-icon">🔒</div>
+                                <p>本章剩余内容需要付费解锁</p>
+                                <button class="btn btn-primary" onclick="showPayModal()">立即解锁</button>
+                            </div>
+                        `;
+                        pageDiv.appendChild(overlay);
+                    }
+                };
+
+                pageDiv.appendChild(img);
+                content.appendChild(pageDiv);
+            }
+
+            totalPages = 10; // 总共显示10页
+            currentPage = 1;
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+        }
+
+        // 上一话
+        function previousChapter() {
+            if (currentChapter > 1) {
+                currentChapter--;
+                updateURL();
+                loadManga();
+                window.scrollTo(0, 0);
+            } else {
+                showToast('已经是第一章了');
+            }
+        }
+
+        // 下一话
+        function nextChapter() {
+            const manga = mangaData[currentWork];
+            if (currentChapter < manga.chapters.length) {
+                currentChapter++;
+                updateURL();
+                loadManga();
+                window.scrollTo(0, 0);
+            } else {
+                showToast('已经是最新章节了');
+            }
+        }
+
+        // 返回作品页
+        function goBack() {
+            window.location.href = 'manga.html';
+        }
+
+        // 更新URL
+        function updateURL() {
+            const newURL = new URL(window.location);
+            newURL.searchParams.set('chapter', currentChapter);
+            window.history.pushState({}, '', newURL);
+        }
+
+        // 显示付费弹窗
+        function showPayModal() {
+            document.getElementById('payModal').style.display = 'block';
+        }
+
+        // 关闭付费弹窗
+        function closePayModal() {
+            document.getElementById('payModal').style.display = 'none';
+        }
+
+        // 前往充值
+        function goToRecharge() {
+            closePayModal();
+            window.location.href = 'recharge-center.html';
+        }
+
+        // 提示信息
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // 初始化
+        loadManga();
+
+        // 点击弹窗外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('payModal');
+            if (event.target === modal) {
+                closePayModal();
+            }
+        }
+    </script>
+</body>
+</html>

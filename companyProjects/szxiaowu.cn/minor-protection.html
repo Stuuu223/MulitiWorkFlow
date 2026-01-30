@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未成年保护 - 深圳市晓悟智能有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+                
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="manga.html">漫画作品</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                <li><a href="minor-protection.html" class="active">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 未成年保护内容 -->
+    <section class="legal-section">
+        <div class="container">
+            <h1>未成年保护</h1>
+            <div class="legal-content" id="minorProtectionContent">
+                <div class="loading">正在加载未成年保护措施...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>公司信息</h4>
+                    <p>深圳市晓悟智能有限公司</p>
+                    <p>备案号：粤ICP备2024076613号-8</p>
+                    <p>地址：深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="service-agreement.html">服务协议</a></li>
+                        <li><a href="privacy-policy.html">隐私政策</a></li>
+                        <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                        <li><a href="minor-protection.html">未成年保护</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>外部链接</h4>
+                    <ul>
+                        <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                        <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 深圳市晓悟智能有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 检查登录状态
+        checkLoginStatus();
+
+        // 模拟动态加载未成年保护措施
+        function loadMinorProtection() {
+            setTimeout(() => {
+                const content = `
+                    <h2>一、未成年人使用规范</h2>
+                    <p>1.1 未满18周岁的未成年人应在监护人或家长的陪同下使用本服务。</p>
+                    <p>1.2 监护人或家长应指导未成年人合理使用网络，培养健康的上网习惯。</p>
+                    <p>1.3 未成年人应自觉遵守网络道德，文明上网，不浏览不良信息。</p>
+
+                    <h2>二、内容分级制度</h2>
+                    <p>2.1 本平台实行内容分级制度，对不同年龄段用户开放不同内容。</p>
+                    <p>2.2 未成年用户只能访问适合其年龄段的内容，禁止访问成人内容。</p>
+                    <p>2.3 平台对未成年用户进行实名认证，确保内容分级有效实施。</p>
+
+                    <h2>三、付费限制</h2>
+                    <p>3.1 严禁未成年用户进行付费行为，包括但不限于充值、购买会员等。</p>
+                    <p>3.2 平台对支付行为进行严格审核，发现未成年用户付费将立即处理并退款。</p>
+                    <p>3.3 家长应妥善保管支付密码，避免未成年人进行消费。</p>
+
+                    <h2>四、时间管理</h2>
+                    <p>4.1 建议未成年用户合理控制上网时间，避免沉迷网络。</p>
+                    <p>4.2 平台提供使用时长统计功能，帮助家长了解孩子的上网情况。</p>
+                    <p>4.3 建议未成年用户每天上网时间不超过2小时。</p>
+
+                    <h2>五、隐私保护</h2>
+                    <p>5.1 平台严格保护未成年人个人信息，不向第三方披露。</p>
+                    <p>5.2 未成年用户的注册信息需经监护人同意。</p>
+                    <p>5.3 监护人有权了解、更正、删除未成年人的个人信息。</p>
+
+                    <h2>六、防沉迷措施</h2>
+                    <p>6.1 平台提供防沉迷提醒功能，当用户使用时间过长时进行提醒。</p>
+                    <p>6.2 鼓励家长与孩子共同制定上网规则，合理安排时间。</p>
+                    <p>6.3 提供丰富的线下活动建议，平衡线上与线下生活。</p>
+
+                    <h2>七、监护人责任</h2>
+                    <p>7.1 监护人应主动了解孩子的上网情况，引导孩子健康上网。</p>
+                    <p>7.2 监护人应与孩子保持良好沟通，了解孩子的网络活动。</p>
+                    <p>7.3 监护人应教育孩子网络安全知识，提高自我保护意识。</p>
+
+                    <h2>八、投诉举报</h2>
+                    <p>8.1 如发现有害未成年人身心健康的内容，请立即举报。</p>
+                    <p>8.2 举报方式：</p>
+                    <ul>
+                        <li>在线客服：通过平台在线客服系统举报</li>
+                        <li>电话举报：拨打客服电话 15363965389</li>
+                        <li>邮件举报：发送邮件至 3480015716@qq.com</li>
+                    </ul>
+                    <p>8.3 外部举报渠道：</p>
+                    <ul>
+                        <li>12318全国文化市场举报平台：<a href="https://jbts.mct.gov.cn/" target="_blank">https://jbts.mct.gov.cn/</a></li>
+                    </ul>
+
+                    <h2>九、安全教育</h2>
+                    <p>9.1 平台定期发布网络安全教育内容，提高用户安全意识。</p>
+                    <p>9.2 建议家长与孩子共同学习网络安全知识。</p>
+                    <p>9.3 鼓励未成年用户积极参与网络安全教育活动。</p>
+
+                    <h2>十、联系方式</h2>
+                    <p>10.1 如有关于未成年人保护的疑问，请联系我们：</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                `;
+                document.getElementById('minorProtectionContent').innerHTML = content;
+            }, 500);
+        }
+
+        // 页面加载时执行
+        loadMinorProtection();
+    </script>
+</body>
+</html>

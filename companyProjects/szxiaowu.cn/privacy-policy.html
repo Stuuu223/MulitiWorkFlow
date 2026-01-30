@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隐私政策 - 深圳市晓悟智能有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+                
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="manga.html">漫画作品</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html" class="active">隐私政策</a></li>
+                <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 隐私政策内容 -->
+    <section class="legal-section">
+        <div class="container">
+            <h1>隐私政策</h1>
+            <div class="legal-content" id="privacyContent">
+                <div class="loading">正在加载隐私政策...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>公司信息</h4>
+                    <p>深圳市晓悟智能有限公司</p>
+                    <p>备案号：粤ICP备2024076613号-8</p>
+                    <p>地址：深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="service-agreement.html">服务协议</a></li>
+                        <li><a href="privacy-policy.html">隐私政策</a></li>
+                        <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                        <li><a href="minor-protection.html">未成年保护</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>外部链接</h4>
+                    <ul>
+                        <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                        <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 深圳市晓悟智能有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 检查登录状态
+        checkLoginStatus();
+
+        // 模拟动态加载隐私政策
+        function loadPrivacyPolicy() {
+            setTimeout(() => {
+                const content = `
+                    <h2>一、信息收集</h2>
+                    <p>1.1 我们收集的信息类型包括：</p>
+                    <ul>
+                        <li>注册信息：用户名、密码等</li>
+                        <li>使用信息：访问记录、阅读历史等</li>
+                        <li>设备信息：设备型号、操作系统、IP地址等</li>
+                        <li>支付信息：支付方式、交易记录等</li>
+                    </ul>
+
+                    <h2>二、信息使用</h2>
+                    <p>2.1 我们使用收集的信息用于：</p>
+                    <ul>
+                        <li>提供和优化服务</li>
+                        <li>身份验证和安全保护</li>
+                        <li>统计分析和改进用户体验</li>
+                        <li>发送服务通知和营销信息</li>
+                    </ul>
+
+                    <h2>三、信息保护</h2>
+                    <p>3.1 我们采取适当的技术和管理措施保护您的个人信息安全。</p>
+                    <p>3.2 我们不会出售、出租或以其他方式向第三方披露您的个人信息，除非：</p>
+                    <ul>
+                        <li>获得您的明确同意</li>
+                        <li>法律法规要求</li>
+                        <li>保护本公司或用户的合法权益</li>
+                    </ul>
+
+                    <h2>四、Cookie使用</h2>
+                    <p>4.1 我们使用Cookie和类似技术来改善用户体验、分析使用情况。</p>
+                    <p>4.2 您可以通过浏览器设置管理Cookie，但这可能影响部分功能的使用。</p>
+
+                    <h2>五、信息访问和更正</h2>
+                    <p>5.1 您有权访问、更正、删除您的个人信息。</p>
+                    <p>5.2 如需行使相关权利，请联系我们的客服。</p>
+
+                    <h2>六、未成年人保护</h2>
+                    <p>6.1 我们特别重视未成年人个人信息的保护。</p>
+                    <p>6.2 未满18周岁的未成年人应在监护人指导下使用本服务。</p>
+
+                    <h2>七、政策更新</h2>
+                    <p>7.1 我们可能会不时更新本隐私政策。</p>
+                    <p>7.2 更新后的政策将在平台上公布，请您定期查看。</p>
+
+                    <h2>八、联系我们</h2>
+                    <p>8.1 如您对本隐私政策有任何疑问，请通过以下方式联系我们：</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                `;
+                document.getElementById('privacyContent').innerHTML = content;
+            }, 500);
+        }
+
+        // 页面加载时执行
+        loadPrivacyPolicy();
+    </script>
+</body>
+</html>

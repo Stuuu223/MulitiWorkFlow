@@ -1,0 +1,27 @@
+# 漫画图片文件
+*.jpg
+*.png
+*.gif
+*.bmp
+*.webp
+!logo.png
+!favicon.ico
+
+# 漫画zip文件
+*.zip
+
+# 漫画目录
+**/深圳市晓悟智能有限公司--动漫版权/**
+
+# 临时文件
+*.tmp
+*.temp
+.Temp/
+.WeDrive
+
+# 日志文件
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

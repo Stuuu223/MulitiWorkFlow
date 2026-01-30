@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纠纷处理 - 深圳市晓悟智能有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+                
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="manga.html">漫画作品</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html" class="active">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 纠纷处理内容 -->
+    <section class="legal-section">
+        <div class="container">
+            <h1>纠纷处理</h1>
+            <div class="legal-content" id="disputeContent">
+                <div class="loading">正在加载纠纷处理流程...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>公司信息</h4>
+                    <p>深圳市晓悟智能有限公司</p>
+                    <p>备案号：粤ICP备2024076613号-8</p>
+                    <p>地址：深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103</p>
+                    <p>电话：15363965389</p>
+                    <p>邮箱：3480015716@qq.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="service-agreement.html">服务协议</a></li>
+                        <li><a href="privacy-policy.html">隐私政策</a></li>
+                        <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                        <li><a href="minor-protection.html">未成年保护</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>外部链接</h4>
+                    <ul>
+                        <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                        <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 深圳市晓悟智能有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 检查登录状态
+        checkLoginStatus();
+
+        // 模拟动态加载纠纷处理流程
+        function loadDisputeResolution() {
+            setTimeout(() => {
+                const content = `
+                    <h2>一、纠纷范围</h2>
+                    <p>本纠纷处理机制适用于用户在使用本平台服务过程中产生的各类争议，包括但不限于：</p>
+                    <ul>
+                        <li>服务质量纠纷</li>
+                        <li>付费服务纠纷</li>
+                        <li>账户安全纠纷</li>
+                        <li>知识产权纠纷</li>
+                        <li>其他服务相关纠纷</li>
+                    </ul>
+
+                    <h2>二、处理流程</h2>
+                    <p>2.1 第一步：友好协商</p>
+                    <p>发生纠纷后，用户应首先通过客服渠道与我方进行友好协商，双方应本着诚实信用的原则解决问题。</p>
+
+                    <p>2.2 第二步：提交投诉</p>
+                    <p>如协商不成，用户可通过以下方式提交正式投诉：</p>
+                    <ul>
+                        <li>在线客服：通过平台在线客服系统提交</li>
+                        <li>电话投诉：拨打客服电话 15363965389</li>
+                        <li>邮件投诉：发送邮件至 3480015716@qq.com</li>
+                    </ul>
+
+                    <p>2.3 第三步：调查核实</p>
+                    <p>收到投诉后，我方将在3个工作日内进行调查核实，并根据调查结果给出处理意见。</p>
+
+                    <p>2.4 第四步：问题解决</p>
+                    <p>根据调查结果，我方将采取相应措施解决问题，包括但不限于：</p>
+                    <ul>
+                        <li>退款处理</li>
+                        <li>服务补偿</li>
+                        <li>账户恢复</li>
+                        <li>内容调整</li>
+                    </ul>
+
+                    <h2>三、处理时限</h2>
+                    <p>3.1 简单纠纷：3个工作日内处理完毕</p>
+                    <p>3.2 复杂纠纷：7个工作日内处理完毕</p>
+                    <p>3.3 特殊情况：如遇特殊情况，将及时告知用户并说明延期原因</p>
+
+                    <h2>四、处理原则</h2>
+                    <p>4.1 公平公正原则：本着公平公正的态度处理所有纠纷</p>
+                    <p>4.2 及时高效原则：在规定时限内快速处理用户投诉</p>
+                    <p>4.3 保护隐私原则：妥善保护用户个人信息和隐私</p>
+                    <p>4.4 持续改进原则：根据纠纷处理情况不断改进服务质量</p>
+
+                    <h2>五、投诉材料</h2>
+                    <p>5.1 用户投诉时需提供以下材料：</p>
+                    <ul>
+                        <li>用户账号信息</li>
+                        <li>纠纷详细描述</li>
+                        <li>相关证据材料（截图、录音等）</li>
+                        <li>联系方式</li>
+                    </ul>
+
+                    <h2>六、外部投诉渠道</h2>
+                    <p>6.1 如用户对我方的处理结果不满意，可通过以下外部渠道投诉：</p>
+                    <ul>
+                        <li>12318全国文化市场举报平台：<a href="https://jbts.mct.gov.cn/" target="_blank">https://jbts.mct.gov.cn/</a></li>
+                        <li>文化市场经营单位查询：<a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">https://zwfw.mct.gov.cn/wycx/whscjydw/</a></li>
+                    </ul>
+
+                    <h2>七、其他</h2>
+                    <p>7.1 本纠纷处理机制的最终解释权归本公司所有。</p>
+                    <p>7.2 本机制自发布之日起生效。</p>
+                `;
+                document.getElementById('disputeContent').innerHTML = content;
+            }, 500);
+        }
+
+        // 页面加载时执行
+        loadDisputeResolution();
+    </script>
+</body>
+</html>
