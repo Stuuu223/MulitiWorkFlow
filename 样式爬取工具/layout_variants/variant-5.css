@@ -1,0 +1,88 @@
+/* 变体5: 侧边栏布局 + 圆润深影 + 紧凑精致 + 平滑缓慢 */
+
+
+/* 侧边栏布局 */
+
+/* 侧边栏布局变体 */
+.content-sidebar {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+}
+
+.content-sidebar .main {
+    flex: 1;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.content-sidebar .sidebar {
+    flex: 0 0 320px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 24px;
+}
+
+@media (max-width: 768px) {
+    .content-sidebar {
+        flex-direction: column;
+    }
+    .content-sidebar .sidebar {
+        flex: 1;
+        position: static;
+    }
+}
+
+
+/* 圆润深影 */
+
+/* 圆润深影变体 */
+.style-rounded-deep {
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+
+/* 紧凑精致 */
+
+/* 紧凑精致排版 */
+.typo-compact {
+    --font-size-h1: 1.75rem;
+    --font-size-h2: 1.5rem;
+    --font-size-h3: 1.25rem;
+    --line-height-base: 1.5;
+    --letter-spacing-base: 0.01em;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 24px;
+}
+
+
+/* 平滑缓慢 */
+
+/* 平滑缓慢动画 */
+.anim-smooth {
+    --transition-fast: 0.3s ease-in-out;
+    --transition-base: 0.4s ease-in-out;
+    --transition-slow: 0.6s ease-in-out;
+}
+
+
+/* 应用到主容器 */
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+}

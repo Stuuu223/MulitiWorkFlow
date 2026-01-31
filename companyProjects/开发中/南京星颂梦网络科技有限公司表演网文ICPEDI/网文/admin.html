@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - 南京星颂梦网络科技有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html#performances">网络表演</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content" style="padding-top: 0;">
+        <div class="admin-container">
+            <!-- 侧边栏 -->
+            <div class="admin-sidebar">
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="#" class="admin-nav-link active" data-panel="dashboard" onclick="switchAdminPanel('dashboard')">
+                            <span>📊</span> 仪表盘
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#" class="admin-nav-link" data-panel="users" onclick="switchAdminPanel('users')">
+                            <span>👥</span> 用户管理
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#" class="admin-nav-link" data-panel="videos" onclick="switchAdminPanel('videos')">
+                            <span>🎬</span> 视频管理
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#" class="admin-nav-link" data-panel="orders" onclick="switchAdminPanel('orders')">
+                            <span>💰</span> 订单管理
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="#" class="admin-nav-link" data-panel="settings" onclick="switchAdminPanel('settings')">
+                            <span>⚙️</span> 系统设置
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 主内容 -->
+            <div class="admin-content">
+                <!-- 仪表盘 -->
+                <div class="admin-panel" id="dashboard">
+                    <div class="admin-header">
+                        <h1>数据仪表盘</h1>
+                        <button class="btn btn-primary">刷新数据</button>
+                    </div>
+
+                    <div class="admin-stats">
+                        <div class="admin-stat-card">
+                            <h3>总用户数</h3>
+                            <div class="value">128</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>视频总数</h3>
+                            <div class="value">6</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>总播放量</h3>
+                            <div class="value">2,456</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>总订单数</h3>
+                            <div class="value">89</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>总收入</h3>
+                            <div class="value">¥12,580</div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <h3>本月新增</h3>
+                            <div class="value">45</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin: var(--spacing-xl) 0 var(--spacing-lg); font-size: 18px; color: var(--text-primary);">最新订单</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>订单号</th>
+                                <th>用户</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>时间</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ORD20260131001</td>
+                                <td>user001</td>
+                                <td>¥100.00</td>
+                                <td><span class="status status-active">已完成</span></td>
+                                <td>2026-01-31 14:32</td>
+                            </tr>
+                            <tr>
+                                <td>ORD20260131002</td>
+                                <td>user002</td>
+                                <td>¥50.00</td>
+                                <td><span class="status status-active">已完成</span></td>
+                                <td>2026-01-31 13:45</td>
+                            </tr>
+                            <tr>
+                                <td>ORD20260131003</td>
+                                <td>user003</td>
+                                <td>¥200.00</td>
+                                <td><span class="status status-inactive">处理中</span></td>
+                                <td>2026-01-31 12:18</td>
+                            </tr>
+                            <tr>
+                                <td>ORD20260130004</td>
+                                <td>user004</td>
+                                <td>¥10.00</td>
+                                <td><span class="status status-active">已完成</span></td>
+                                <td>2026-01-30 22:56</td>
+                            </tr>
+                            <tr>
+                                <td>ORD20260130005</td>
+                                <td>user005</td>
+                                <td>¥500.00</td>
+                                <td><span class="status status-active">已完成</span></td>
+                                <td>2026-01-30 20:33</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 用户管理 -->
+                <div class="admin-panel" id="users" style="display: none;">
+                    <div class="admin-header">
+                        <h1>用户管理</h1>
+                        <button class="btn btn-primary">添加用户</button>
+                    </div>
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>用户名</th>
+                                <th>注册时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>user001</td>
+                                <td>2026-01-28 10:23</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteUser(1)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>user002</td>
+                                <td>2026-01-28 11:45</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteUser(2)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>user003</td>
+                                <td>2026-01-29 09:12</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteUser(3)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>user004</td>
+                                <td>2026-01-29 15:30</td>
+                                <td><span class="status status-inactive">禁用</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteUser(4)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>user005</td>
+                                <td>2026-01-30 08:55</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteUser(5)">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 视频管理 -->
+                <div class="admin-panel" id="videos" style="display: none;">
+                    <div class="admin-header">
+                        <h1>视频管理</h1>
+                        <button class="btn btn-primary">上传视频</button>
+                    </div>
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>视频名称</th>
+                                <th>表演者</th>
+                                <th>播放量</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>手风琴表演 何吉光</td>
+                                <td>何吉光</td>
+                                <td>345</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteVideo(1)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>芦笙表演1 夏文杰</td>
+                                <td>夏文杰</td>
+                                <td>523</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteVideo(2)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>芦笙表演2 夏文杰</td>
+                                <td>夏文杰</td>
+                                <td>412</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteVideo(3)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>葫芦丝表演1-李雪梅</td>
+                                <td>李雪梅</td>
+                                <td>656</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteVideo(4)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>葫芦丝表演2-李雪梅</td>
+                                <td>李雪梅</td>
+                                <td>378</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteVideo(5)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>葫芦丝表演3-李雪梅</td>
+                                <td>李雪梅</td>
+                                <td>142</td>
+                                <td><span class="status status-active">正常</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">编辑</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteVideo(6)">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 订单管理 -->
+                <div class="admin-panel" id="orders" style="display: none;">
+                    <div class="admin-header">
+                        <h1>订单管理</h1>
+                        <div style="display: flex; gap: var(--spacing-sm);">
+                            <input type="text" placeholder="搜索订单..." style="padding: 8px 16px; border: 2px solid var(--bg-tertiary); border-radius: var(--radius-sm);">
+                            <button class="btn btn-primary">搜索</button>
+                        </div>
+                    </div>
+
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>订单号</th>
+                                <th>用户</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                                <th>时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ORD20260131001</td>
+                                <td>user001</td>
+                                <td>¥100.00</td>
+                                <td><span class="status status-active">已完成</span></td>
+                                <td>2026-01-31 14:32</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">详情</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteOrder(1)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ORD20260131002</td>
+                                <td>user002</td>
+                                <td>¥50.00</td>
+                                <td><span class="status status-active">已完成</span></td>
+                                <td>2026-01-31 13:45</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">详情</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteOrder(2)">删除</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>ORD20260131003</td>
+                                <td>user003</td>
+                                <td>¥200.00</td>
+                                <td><span class="status status-inactive">处理中</span></td>
+                                <td>2026-01-31 12:18</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px;">详情</button>
+                                    <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 12px; background: var(--accent-gradient); border: none; color: white;" onclick="deleteOrder(3)">删除</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 系统设置 -->
+                <div class="admin-panel" id="settings" style="display: none;">
+                    <div class="admin-header">
+                        <h1>系统设置</h1>
+                        <button class="btn btn-primary">保存设置</button>
+                    </div>
+
+                    <div class="sidebar-widget" style="max-width: 600px;">
+                        <h3>基本信息</h3>
+                        <div class="form-group">
+                            <label for="siteName">网站名称</label>
+                            <input type="text" id="siteName" value="南京星颂梦网络表演平台">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteUrl">网站URL</label>
+                            <input type="text" id="siteUrl" value="https://example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="siteDescription">网站描述</label>
+                            <textarea id="siteDescription">南京星颂梦网络科技有限公司网络表演平台，提供手风琴、芦笙、葫芦丝等传统音乐表演视频。</textarea>
+                        </div>
+
+                        <h3 style="margin-top: var(--spacing-xl);">公司信息</h3>
+                        <div class="form-group">
+                            <label for="companyName">公司名称</label>
+                            <input type="text" id="companyName" value="南京星颂梦网络科技有限公司">
+                        </div>
+                        <div class="form-group">
+                            <label for="companyAddress">公司地址</label>
+                            <input type="text" id="companyAddress" value="南京市江宁区沧波门北街99号2幢904室">
+                        </div>
+                        <div class="form-group">
+                            <label for="companyPhone">联系电话</label>
+                            <input type="text" id="companyPhone" value="13242251671">
+                        </div>
+                        <div class="form-group">
+                            <label for="companyEmail">电子邮箱</label>
+                            <input type="text" id="companyEmail" value="13242251671@163.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="icpNumber">备案号</label>
+                            <input type="text" id="icpNumber" value="苏ICP备2026004872号-2">
+                        </div>
+
+                        <h3 style="margin-top: var(--spacing-xl);">充值设置</h3>
+                        <div class="form-group">
+                            <label for="rechargePrice1">充值金额1 (元)</label>
+                            <input type="number" id="rechargePrice1" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="rechargePrice2">充值金额2 (元)</label>
+                            <input type="number" id="rechargePrice2" value="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="rechargePrice3">充值金额3 (元)</label>
+                            <input type="number" id="rechargePrice3" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="rechargePrice4">充值金额4 (元)</label>
+                            <input type="number" id="rechargePrice4" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="rechargePrice5">充值金额5 (元)</label>
+                            <input type="number" id="rechargePrice5" value="200">
+                        </div>
+                        <div class="form-group">
+                            <label for="rechargePrice6">充值金额6 (元)</label>
+                            <input type="number" id="rechargePrice6" value="500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

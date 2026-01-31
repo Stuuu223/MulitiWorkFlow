@@ -86,7 +86,7 @@
                 <div class="footer-section">
                     <h4>公司信息</h4>
                     <p>深圳市晓悟智能有限公司</p>
-                    <p>备案号：粤ICP备2024076613号-8</p>
+                    <p>备案号：<a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2024076613号-8</a></p>
                     <p>地址：深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103</p>
                     <p>电话：15363965389</p>
                     <p>邮箱：3480015716@qq.com</p>
@@ -217,14 +217,8 @@
 
             const chapterPath = encodeURI(`${manga.path}/${manga.chapters[currentChapter - 1]}`);
 
-            // 为确保兼容性，我们尝试加载前10页
-            const maxPagesPerChapter = 10; // 先尝试10页
+            // 不再预设页数，renderPages会动态检测
             pages = [];
-            for (let i = 1; i <= maxPagesPerChapter; i++) {
-                pages.push(`${chapterPath}/${i}.jpg`);
-            }
-
-            totalPages = maxPagesPerChapter;
             currentPage = 1;
             renderPages();
         }
@@ -236,65 +230,96 @@
 
             // 为当前漫画获取正确的路径
             const manga = mangaData[currentWork];
-            // 使用encodeURIComponent对路径进行编码，确保中文字符正确处理
-            const chapterPath = encodeURIComponent(`${manga.path}/${manga.chapters[currentChapter - 1]}`).replace(/%2F/g, '/');
+            const chapterPath = `${manga.path}/${manga.chapters[currentChapter - 1]}`;
 
-            // 尝试加载前10页（前3页为试看）
-            for (let pageNum = 1; pageNum <= 10; pageNum++) {
-                const pageDiv = document.createElement('div');
-                pageDiv.className = 'manga-page';
-
-                // 使用完整路径并确保正确编码
-                const fullImagePath = `${chapterPath}/${pageNum}.jpg`;
-                const img = document.createElement('img');
-                // 对整个图片URL进行编码处理
-                try {
-                    img.src = encodeURI(`${manga.path}/${manga.chapters[currentChapter - 1]}/${pageNum}.jpg`);
-                } catch (e) {
-                    // 如果编码失败，使用原始路径
-                    img.src = `${manga.path}/${manga.chapters[currentChapter - 1]}/${pageNum}.jpg`;
+            // 检测图片文件范围：先找到起始页码，再找到结束页码
+            const maxPossiblePage = 100; // 假设最多100页
+            let startPage = 1;
+            let endPage = 0;
+            const validPages = [];
+            
+            // 先检测起始页码：找到第一个存在的图片
+            function findStartPage(pageNum) {
+                if (pageNum > maxPossiblePage) {
+                    // 没有找到任何图片
+                    updatePageInfo();
+                    return;
                 }
-                img.alt = `第${pageNum}页`;
                 
-                // 处理图片加载失败的情况
-                img.onerror = function() {
-                    // 对于前3页，如果加载失败，使用占位图
-                    if (pageNum <= 3) {
-                        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
-                    } else {
-                        // 对于付费页，即使加载失败也使用占位图并准备添加付费遮罩
-                        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
-                    }
-                };
-
-                // 处理图片加载成功的情况
+                const img = new Image();
                 img.onload = function() {
-                    // 图片加载成功，无需额外操作
+                    // 找到第一个存在的图片
+                    startPage = pageNum;
+                    findEndPage(startPage);
                 };
-
-                pageDiv.appendChild(img);
-                
-                // 如果是付费页面（超过试看页数），添加付费遮罩
-                if (pageNum > 3) {
-                    const overlay = document.createElement('div');
-                    overlay.className = 'page-overlay';
-                    overlay.innerHTML = `
-                        <div class="locked-content">
-                            <div class="lock-icon">🔒</div>
-                            <p>本章剩余内容需要付费解锁</p>
-                            <button class="btn btn-primary" onclick="showPayModal()">立即解锁</button>
-                        </div>
-                    `;
-                    pageDiv.appendChild(overlay);
+                img.onerror = function() {
+                    // 当前页不存在，检查下一页
+                    findStartPage(pageNum + 1);
+                };
+                img.src = `${chapterPath}/${pageNum}.jpg`;
+            }
+            
+            // 检测结束页码：找到连续图片的结束位置
+            function findEndPage(pageNum) {
+                if (pageNum > maxPossiblePage) {
+                    endPage = pageNum - 1;
+                    loadAllPages();
+                    return;
                 }
                 
-                content.appendChild(pageDiv);
+                const img = new Image();
+                img.onload = function() {
+                    // 图片存在，继续检查下一页
+                    findEndPage(pageNum + 1);
+                };
+                img.onerror = function() {
+                    // 图片不存在，说明上一页是最后一页
+                    endPage = pageNum - 1;
+                    loadAllPages();
+                };
+                img.src = `${chapterPath}/${pageNum}.jpg`;
+            }
+            
+            // 加载所有有效页面
+            function loadAllPages() {
+                if (endPage < startPage) {
+                    // 没有找到有效的图片
+                    updatePageInfo();
+                    return;
+                }
+                
+                // 按顺序加载所有有效页面
+                let loadedCount = 0;
+                
+                for (let pageNum = startPage; pageNum <= endPage; pageNum++) {
+                    const pageDiv = document.createElement('div');
+                    pageDiv.className = 'manga-page';
+
+                    const img = document.createElement('img');
+                    img.src = `${chapterPath}/${pageNum}.jpg`;
+                    img.alt = `第${pageNum}页`;
+                    
+                    // 处理图片加载失败的情况
+                    img.onerror = function() {
+                        this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjEyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2Y1ZjVmNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7moLnmj5DkvZzliqDkvZzliqHmja7lhbHlpJbmsJHkv6Hmga88L3RleHQ+PC9zdmc+';
+                    };
+
+                    pageDiv.appendChild(img);
+                    content.appendChild(pageDiv);
+                }
+
+                updatePageInfo();
+            }
+            
+            // 更新页面信息
+            function updatePageInfo() {
+                const totalPagesCount = endPage >= startPage ? endPage - startPage + 1 : 0;
+                document.getElementById('currentPage').textContent = '1';
+                document.getElementById('totalPages').textContent = totalPagesCount;
             }
 
-            totalPages = 10; // 总共显示10页
-            currentPage = 1;
-            document.getElementById('currentPage').textContent = currentPage;
-            document.getElementById('totalPages').textContent = totalPages;
+            // 开始检测
+            findStartPage(1);
         }
 
         // 上一话

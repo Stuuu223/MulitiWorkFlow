@@ -1,14 +1,14 @@
-# 信息发布平台开发任务说明
+﻿# 信息发布平台开发任务说明
 ========================================
 网站基本信息
 ========================================
-logo: logo.png
-favicon: favicon.ico
-公司名称: 北京宣锦科技有限公司
-备案号: 京ICP备2024076613号-8
-公司地址: 深圳市宝安区西乡街道河东社区富瑰路富瑰园C栋103
-联系电话: 15363965389
-电子邮箱: 3480015716@qq.com
+logo: 主目录下logo.png
+favicon: 主目录下favicon.ico
+公司名称: 海南资享荟文化传媒有限公司
+备案号: 琼ICP备2026001604号-1
+公司地址: 海南省陵水黎族自治县英州镇乐活大道1号清水湾国际信息产业园2-A幢2A-1-217号
+联系电话: 18927551854
+电子邮箱: 18927551854@163.com
 ========================================
 项目概述
 ========================================
@@ -27,13 +27,15 @@ favicon: favicon.ico
 ========================================
 参考网站特点分析
 ========================================
-基于 http://xzxingluo.cn/ 的分析：
-1. 首页展示最新发布的信息列表
-2. 信息卡片展示：图片、标题、分类、发布方、发布时间、热度
-3. 分类清晰：图标设计、平面设计、景观设计、动漫设计、服装设计等
-4. 简洁的卡片式布局，信息密度适中
-5. 图片预览功能
-6. 用户可以发布、浏览信息
+页面样式参考 http://xzxingluo.cn/ https://www.68design.net/do/  https://ainote.ahjxabk.com/#/login https://www.xiaoyuer.com/ ：
+
+1. 页面样式 布局 颜色 要多样化 参考多个网站适当符合 要有美感设计感
+2. 首页展示最新发布的信息列表
+3. 信息卡片展示：图片、标题、分类、发布方、发布时间、热度
+4. 分类清晰：图标设计、平面设计、景观设计、动漫设计、服装设计等
+5. 简洁的卡片式布局，信息密度适中
+6. 图片预览功能
+7. 用户可以发布、浏览信息
 
 ========================================
 数据库表结构详细说明（必须严格遵循）
@@ -327,13 +329,121 @@ favicon: favicon.ico
     - 字段：words, view, ifcheck
     - 使用场景：内容过滤
 
-21. my_config - 配置表
+21. my_config - 配置表  ⚠️ 必须把MD文件中的站点信息更新到my_config表
+
     - 字段：description, value, type
+
     - 使用场景：系统配置存储
 
+    - ⚠️ 必须配置的字段：
+
+      * site_name: 网站名称
+
+      * site_url: 网站URL
+
+      * site_title: 网站标题
+
+      * site_keywords: SEO关键词
+
+      * site_description: SEO描述
+
+      * company_name: 公司名称（海南资享荟文化传媒有限公司）
+
+      * icp_number: 备案号（琼ICP备2026001604号-1）
+
+      * icp_url: 备案查询URL（https://beian.miit.gov.cn）
+
+      * company_address: 公司地址
+
+      * company_phone: 联系电话（18927551854）
+
+      * company_email: 电子邮箱（18927551854@163.com）
+
+      * info_publish_price: 信息发布价格（4.98）
+
+      * info_upgrade_list_price: 列表置顶价格（30）
+
+      * info_upgrade_index_price: 首页置顶价格（30）
+
+      * member_discount_rate: 会员折扣率（0.8）
+
+    - ⚠️ 初始化方法：执行 fix_db.php 或 update_complete.sql
+
+
+
 ========================================
-数据库操作规范（必须遵循）
+
+数据库初始化要求（必须执行）========================================
+
+
+
+⚠️ 项目启动前必须执行以下操作：
+
+
+
+1. 导入初始数据库结构
+
+   ```bash
+
+   mysql -u root -p bwicp < bwicp.sql
+
+   ```
+
+
+
+2. 执行数据修复脚本（包含所有必需内容）
+
+   ```bash
+
+   php fix_db.php
+
+   ```
+
+   或使用SQL脚本：
+
+   ```bash
+
+   mysql -u root -p bwicp < update_complete.sql
+
+   ```
+
+
+
+3. 验证数据完整性
+
+   - 检查 my_about 表是否包含以下内容（没有则杜撰）：
+
+     ✅ 平台简介（dir_typename: pingtaijianjie）
+
+     ✅ 联系方式（dir_typename: contactus）- 必须包含海南资享荟文化传媒有限公司信息
+
+     ✅ 隐私政策（dir_typename: privacy）
+
+     ✅ 服务协议（dir_typename: agreement）
+
+     ✅ 收费标准（dir_typename: price）- 默认4.98元/条，推广30元/天
+
+   
+
+   - 检查 my_config 表是否包含站点配置：
+
+     ✅ site_name, company_name, icp_number, company_phone等所有字段
+
+
+
+4. 创建sessions目录
+
+   ```bash
+
+   mkdir sessions
+
+   ```
+
+
+
 ========================================
+
+数据库操作规范（必须遵循）========================================
 
 1. my_information表操作
    ```php
@@ -663,6 +773,8 @@ favicon: favicon.ico
    - 查询my_about: 获取文章列表
    - 根据type参数获取具体文章内容
    - 无type参数时显示文章列表
+   - 必须要有 平台简介 联系方式 隐私政策 服务协议 收费标准 没有则杜撰 收费标准默认为发布信息收费 逻辑要同步实现
+
 
 10. help.php - 帮助中心
     - 查询my_about: 获取帮助文档列表
@@ -786,39 +898,81 @@ favicon: favicon.ico
 ========================================
 
 1. 导航栏（所有页面统一）
-   - Logo和网站名称
-   - 主导航：首页、发布信息、个人中心、帮助中心
-   - 分类导航（查询my_category表，使用catid, catname, icon字段）
+   - ✅ Logo显示：仅显示logo.png图片，不显示公司名称
+   - 主导航：首页、分类信息、发布信息、个人中心、帮助中心
+   - 分类导航（查询my_category表，使用catid, catname, icon字段）- 横向滚动
    - 搜索框
    - 登录/注册或用户信息（查询my_member表）
 
-2. 首页布局
-   - 顶部Banner/轮播图
-   - 分类导航区（查询my_category，使用icon字段显示图标）
-   - 最新信息列表（查询my_information，使用title, catname, img_path, begintime, hit字段）
-   - 热门信息/推荐信息
-   - 统计数据展示（统计my_information和my_member表）
-   - 公告（查询my_announce表）
+2. 首页布局（现代化双栏设计，参考68design.net）
+   - ✅ Hero Banner主视觉区域：
+     * 大标题："发现优质信息 连接美好生活"
+     * 副标题："一站式信息发布平台，海量分类信息等你探索"
+     * 两个CTA按钮："发布信息"（主按钮，白色）和"浏览信息"（次要按钮，半透明）
+     * 右侧统计卡片：信息总数、用户数量、分类数量
+   - ✅ 公告栏：查询my_announce表，黄色渐变背景
+   - ✅ 推荐信息区：横向滚动卡片布局，显示8条推荐信息（iftop=1）
+   - ✅ 分类快捷导航：8个分类的快速入口，4列网格布局
+   - ✅ 最新信息列表：双栏网格布局（grid-template-columns: repeat(2, 1fr)）
+     * 左侧主内容区域（flex: 1）
+     * 右侧边栏（320px固定宽度）
+   - ✅ 侧边栏内容：
+     * 热门排行（前6条，按hit降序）
+     * 全部分类列表
+     * 快速发布CTA卡片
+   - ✅ 平台优势：4个卡片展示（快速发布、海量用户、智能推荐、安全可靠）
 
-3. 信息卡片设计
-   - 左侧图片（查询my_info_img，使用prepath字段）
-   - 右侧信息区
-   - 标题（使用my_information.title字段，ifbold字段控制加粗）
-   - 分类标签（使用my_information.catname字段）
-   - 发布方（查询my_member表，使用tname字段）
-   - 信息热度/浏览量（使用my_information.hit字段）
-   - 发布时间（使用my_information.begintime字段）
+3. 配色方案（多样化设计，不再单一）
+   - ✅ 主色调：青绿色渐变 #00d2d3 → #00b894（清新感）
+   - ✅ 辅助色：橙粉色渐变 #ff9f43 → #fd79a8（温暖感）
+   - ✅ 第三色调：深蓝色渐变 #0984e3 → #6c5ce7（专业感）
+   - ✅ 功能色：
+     * 成功色：#00b894（绿色渐变）
+     * 警告色：#fdcb6e（橙色渐变）
+     * 危险色：#ee5253（红色渐变）
+     * 信息色：#0984e3（蓝色渐变）
+   - ✅ 背景色：
+     * 主背景：#f8f9fa（浅灰）
+     * 卡片背景：#ffffff（白色）
+     * 渐变背景：#f8f9fa → #e9ecef
+   - ✅ 阴影系统：5级阴影（xs/sm/md/lg/xl）
 
-4. 信息详情页
-   - 大图展示（查询my_info_img）
-   - 信息标题（my_information.title）
-   - 发布时间、浏览量（my_information.begintime, hit）
-   - 发布者信息（查询my_member，使用tname, per_certify, com_certify字段）
-   - 联系方式（my_information.contact_who, tel）
-   - 信息内容（my_information.content）
-   - 图片轮播（查询my_info_img）
-   - 相关推荐（查询my_information同分类信息）
-   - 评论区（查询my_comment）
+4. 信息卡片设计（现代化卡片）
+   - ✅ 双栏网格布局
+   - ✅ 图片区：200px高度，悬停放大效果
+   - ✅ 叠加层：显示浏览量
+   - ✅ 徽章：置顶/推荐标签
+   - ✅ 内容区：
+     * 标题（最多2行，超出省略）
+     * 元信息：分类、相对时间
+     * 价格（橙粉色渐变文字）
+     * 摘要（最多2行）
+   - ✅ 悬停效果：上浮4px + 阴影加深
+
+5. 信息详情页
+   - ✅ 大图展示（查询my_info_img）
+   - ✅ 信息标题（my_information.title）
+   - ✅ 发布时间、浏览量（my_information.begintime, hit）
+   - ✅ 发布者信息（查询my_member，使用tname, per_certify, com_certify字段）
+   - ✅ 联系方式（my_information.contact_who, tel）
+   - ✅ 信息内容（my_information.content）
+   - ✅ 图片轮播（查询my_info_img）
+   - ✅ 相关推荐（查询my_information同分类信息）
+   - ✅ 评论区（查询my_comment）
+
+6. 交互设计
+   - ✅ 悬停动画：卡片上浮、图片放大、按钮阴影
+   - ✅ 滚动效果：横向滚动区域美化滚动条
+   - ✅ 过渡动画：使用cubic-bezier缓动函数
+   - ✅ 响应式设计：PC/平板/手机三档断点
+   - ✅ 微交互：箭头移动、按钮缩放、颜色渐变
+
+7. 布局策略
+   - ✅ Hero Section：全宽渐变背景 + 左右分栏
+   - ✅ 推荐信息：横向滚动容器
+   - ✅ 主内容：双栏布局（70%主内容 + 30%侧边栏）
+   - ✅ 信息网格：自适应网格，根据屏幕调整列数
+   - ✅ 侧边栏：固定宽度，堆叠式小部件
 
 ========================================
 验收标准
@@ -910,9 +1064,8 @@ favicon: favicon.ico
 ========================================
 核心要求总结
 ========================================
-
-✅ 所有功能必须基于scticp.sql数据库结构开发
-✅ 必须使用my_information表存储信息数据
+✅ 所有功能必须基于目录下的mysql文件的数据库结构开发
+✅ 必须使用my_information表存储信息数据 my_information 带图片链接的信息 img.src使用外部链接
 ✅ 必须使用my_member表存储用户数据
 ✅ 必须使用my_category表存储分类数据
 ✅ 必须使用my_info_img表存储图片数据
@@ -921,3 +1074,318 @@ favicon: favicon.ico
 ✅ 必须充分利用已有字段和表关系
 ✅ 所有数据库操作必须使用预处理语句
 ✅ 必须正确使用表之间的关联关系
+✅ 公司信息录入数据库 站点信息不得使用硬编码 要从数据库渲染
+✅ 备案号外链到  https://beian.miit.gov.cn/
+
+========================================
+前端设计与开发规范（专业开发角度）
+========================================
+
+【设计原则】
+1. 多样化设计：不使用单一配色，参考多个参考网站（xzxingluo.cn、68design.net、ainote.ahjxabk.com、xiaoyuer.com）
+2. 现代化布局：采用双栏、三栏、网格等多种布局方式，避免单一死板
+3. 交互设计：悬停动画、滚动效果、过渡动画等微交互
+4. 响应式设计：PC/平板/手机三档断点（1024px、768px、480px）
+5. 视觉层次：使用阴影、圆角、渐变等元素营造层次感
+
+【配色系统】
+- 主色调：青绿色渐变（#00d2d3 → #00b894）- 清新感，用于主按钮、链接
+- 辅助色：橙粉色渐变（#ff9f43 → #fd79a8）- 温暖感，用于价格、标签
+- 第三色调：深蓝色渐变（#0984e3 → #6c5ce7）- 专业感，用于信息、图标
+- 功能色：成功绿、警告橙、危险红、信息蓝
+- 中性色：5级灰度（#2d3436、#636e72、#b2bec3、#e9ecef、#f8f9fa）
+
+【布局系统】
+1. Hero Section：全宽渐变背景 + 左右分栏（左文案右统计）
+2. 横向滚动区：推荐信息横向滚动卡片
+3. 双栏布局：主内容（70%）+ 侧边栏（30%）
+4. 网格布局：自适应网格，PC端2列，平板1列，手机1列
+5. 卡片组件：统一圆角（20px）、阴影（md级别）、悬停效果
+
+【组件设计】
+1. 导航栏：
+   - 仅显示logo.png，不显示公司名称
+   - 透明背景 + 毛玻璃效果
+   - 悬停时显示下划线动画
+
+2. 信息卡片：
+   - 图片200px高度，悬停放大1.08倍
+   - 叠加层显示浏览量
+   - 徽章显示置顶/推荐标签
+   - 内容区显示标题、分类、时间、价格、摘要
+
+3. 侧边栏小部件：
+   - 热门排行：前三名使用彩色数字徽章
+   - 分类列表：图标 + 文字链接
+   - CTA卡片：渐变背景 + 白色按钮
+
+4. 按钮系统：
+   - 主按钮：渐变背景 + 白色文字 + 阴影
+   - 次要按钮：白色背景 + 边框 + 彩色文字
+   - 悬停效果：上浮2px + 阴影加深
+
+5. 图标系统：
+   - ⚠️ 使用SVG矢量图标，不使用emoji
+   - 图标文件位置：/images/icons.svg
+   - 使用方法：
+     ```html
+     <svg class="icon-svg" width="48" height="48">
+         <use href="#icon-name"></use>
+     </svg>
+     ```
+   - 平台优势图标：
+     * #icon-rocket：快速发布
+     * #icon-users：海量用户
+     * #icon-bulb：智能推荐
+     * #icon-shield：安全可靠
+   - CSS样式：
+     ```css
+     .feature-icon {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: var(--primary-color);
+     }
+     .icon-svg {
+         width: 48px;
+         height: 48px;
+         stroke: currentColor;
+     }
+     ```
+
+【动画系统】
+1. 过渡：使用cubic-bezier(0.4, 0, 0.2, 1)缓动函数
+2. 悬停：卡片上浮4px，图片放大1.08倍，箭头移动4px
+3. 滚动：横向滚动容器美化滚动条
+4. 加载：淡入动画（opacity 0→1, translateY 20px→0）
+
+【响应式断点】
+- PC：>1024px（默认设计稿尺寸）
+- 平板：768px-1024px（单栏布局，侧边栏2列）
+- 手机：<768px（单栏布局，全宽卡片，Hero标题缩小）
+
+【CSS架构】
+- 使用CSS变量定义设计token
+- BEM命名规范（.info-card、.info-card__title）
+- 工具类系统（.text-primary、.bg-secondary）
+- 媒体查询优先级（mobile-first）
+
+【性能优化】
+- 图片懒加载（loading="lazy"）
+- CSS压缩
+- 避免使用内联样式
+- 使用transform和opacity实现动画（GPU加速）
+
+【可访问性】
+- 语义化HTML标签
+- ARIA属性支持
+- 键盘导航支持
+- 颜色对比度符合WCAG 2.1标准
+
+【浏览器兼容性】
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+- IE11（降级支持）
+
+【开发工具】
+- CSS预处理器（可选）：Sass/Less
+- 代码规范：ESLint + Stylelint
+- 构建工具（可选）：Webpack/Vite
+- 版本控制：Git
+
+【设计资源】
+- 图标：Font Awesome / Material Icons
+- 字体：Google Fonts（Inter、Roboto）
+- 图片占位符：/images/placeholder.jpg
+- Logo：/images/logo.png
+- Favicon：/images/favicon.ico
+
+========================================
+数据库配置管理规范
+========================================
+
+【my_config表字段】
+必须配置以下站点信息到my_config表：
+- site_name: 网站名称
+- site_url: 网站URL
+- site_title: 网站标题
+- site_keywords: SEO关键词
+- site_description: SEO描述
+- site_logo: Logo路径
+- site_favicon: Favicon路径
+- company_name: 公司名称
+- icp_number: 备案号
+- icp_url: 备案查询URL
+- company_address: 公司地址
+- company_phone: 联系电话
+- company_email: 电子邮箱
+- site_open: 网站开关
+- site_register: 注册开关
+- site_login: 登录开关
+- info_publish_price: 信息发布价格
+- info_upgrade_list_price: 列表置顶价格
+- info_upgrade_index_price: 首页置顶价格
+- member_discount_rate: 会员折扣率
+
+【my_about表必填内容】
+必须有以下内容，没有则杜撰：
+- 平台简介：介绍平台定位、功能、优势
+- 联系方式：公司名称、地址、电话、邮箱、备案号
+- 隐私政策：信息收集、使用、共享、安全说明
+- 服务协议：用户权利、义务、免责条款
+- 收费标准：信息发布费4.98元/条，推广服务费30元/天
+- 必须要有 平台简介 联系方式 隐私政策 服务协议 收费标准 没有则杜撰 收费标准默认为发布信息收费 逻辑要同步实现 
+
+【数据库更新脚本】
+- update_complete.sql：完整的数据库更新脚本
+- update_config.sql：仅更新my_config表
+- update_company_info.sql：仅更新公司信息
+
+【执行顺序】
+1. 导入初始数据库：mysql -u root -p bwicp < bwicp.sql
+2. 更新配置信息：mysql -u root -p bwicp < update_complete.sql
+3. 验证数据：检查my_config和my_about表是否有正确数据
+
+========================================
+前端开发检查清单
+========================================
+
+【设计检查】
+- ✅ 导航栏只显示logo，不显示公司名称
+- ✅ 配色多样化（青绿、橙粉、深蓝三色调）
+- ✅ Hero Banner有主标题、副标题、两个CTA按钮
+- ✅ 推荐信息横向滚动
+- ✅ 双栏布局（主内容+侧边栏）
+- ✅ 信息卡片网格布局
+- ✅ 侧边栏有热门排行、分类列表、CTA卡片
+- ✅ 平台优势4个卡片
+- ✅ 使用SVG矢量图标（不使用emoji）
+- ✅ SVG图标正确引用（/images/icons.svg）
+- ✅ 图标颜色正确（使用currentColor）
+
+【交互检查】
+- ✅ 卡片悬停上浮效果
+- ✅ 图片悬停放大效果
+- ✅ 按钮悬停效果
+- ✅ 横向滚动美化滚动条
+- ✅ 过渡动画流畅
+
+【响应式检查】
+- ✅ PC端（>1024px）：双栏布局，2列网格
+- ✅ 平板端（768-1024px）：单栏布局，侧边栏2列
+- ✅ 手机端（<768px）：单栏布局，全宽卡片
+
+【功能检查】
+- ✅ 导航栏链接正确
+- ✅ 搜索框可用
+- ✅ 分类导航显示图标
+- ✅ 信息卡片链接到详情页
+- ✅ 侧边栏链接正确
+- ✅ CTA按钮跳转到发布页
+
+【性能检查】
+- ✅ 图片懒加载
+- ✅ CSS文件压缩
+- ✅ 无内联样式
+- ✅ 动画使用GPU加速
+
+【可访问性检查】
+- ✅ 语义化HTML
+- ✅ 图片alt属性
+- ✅ 链接title属性
+- ✅ 颜色对比度达标
+
+========================================
+### 问题1：分类不显示
+**原因：** if_view字段值为空字符串`''`，查询`WHERE if_view = 1`无法匹配
+**解决：** `UPDATE my_category SET if_view = 1;`
+**⚠️ 导入SQL后立即检查if_view字段值**
+
+### 问题2：联系方式页面显示为空
+**原因：** 使用`strpos`查找"名称："后，下一个字符是`<`导致解析失败
+**解决：** 使用`preg_match('/<strong>名称：<\/strong>\s*([^<]+)/', $content, $matches)`
+**⚠️ 解析HTML必须用正则表达式，不能用字符串查找**
+
+### 问题3：发布信息没有收费逻辑
+**原因：** 没有检查用户余额和扣除费用
+**解决：**
+```php
+$publishPrice = floatval(getConfig('info_publish_price', 4.98));
+if (!$editId && $publishPrice > 0 && $userInfo['money_own'] < $publishPrice) {
+    showMessage('余额不足，请先充值', 'error', 'user.php?action=deposit');
+}
+if (!$editId && $publishPrice > 0) {
+    db()->update('my_member', ['money_own' => $userInfo['money_own'] - $publishPrice], 'userid = ?', [$username]);
+}
+```
+**⚠️ 所有收费功能必须检查余额，编辑模式不收费**
+
+### 问题4：导航栏用户信息区域没有垂直居中
+**原因：** CSS样式冲突，`.user-info`未限定父元素
+**解决：** 改为`.user-page .user-info { ... }`限定父元素
+**⚠️ CSS命名使用BEM规范，避免命名冲突**
+
+### 问题5：my_about表dir_typename字段值不正确
+**原因：** dir_typename字段值是数字，不是字符串
+**解决：** `UPDATE my_about SET dir_typename = 'privacy' WHERE typename = '隐私政策';`
+**⚠️ 字符串匹配时确保两边数据类型一致**
+
+### 问题6：sessions目录不存在导致session错误
+**原因：** PHP session_save_path指向不存在的目录
+**解决：** `mkdir sessions`
+**⚠️ 项目启动时检查必需目录是否存在**
+
+### 问题7：my_about表中旧公司名称未更新
+**原因：** 初始数据包含旧公司名称，只更新了"联系方式"记录
+**解决：** 全局搜索`SELECT typename FROM my_about WHERE content LIKE '%旧公司名%'`并替换
+**⚠️ 更新公司信息必须检查所有包含公司名称的记录**
+
+### 问题8：分类导航显示父分类
+**原因：** 查询时没有过滤parentid，导致父分类也显示
+**解决：** 添加`AND parentid > 0`过滤父分类
+**⚠️ 全局检查所有分类查询，使用grep搜索`SELECT.*FROM my_category.*WHERE if_view`**
+
+### 问题9：my_information表的begintime字段时间格式错误
+**原因：** begintime是int(11)存储Unix时间戳，不能用date生成日期字符串
+**解决：** 使用`mktime($h, $m, $s, $m, $d, $y)`生成时间戳，不是date
+**⚠️ int类型时间字段必须用mktime，datetime类型才用date**
+
+### 数据库初始化检查清单
+1. `mysql -u root -p bwicp < bwicp.sql`
+2. `UPDATE my_category SET if_view = 1;`
+3. 执行`fix_db.php`
+4. `mkdir sessions`
+5. 执行`fix_old_company.php`
+6. 验证数据完整性
+
+### 开发前检查清单
+1. 检查`my_category`表if_view字段
+2. 检查`my_about`表dir_typename字段
+3. 检查`my_config`表站点配置
+4. 检查sessions目录
+5. 全局搜索分类查询：`grep -r "SELECT.*FROM my_category.*WHERE if_view" --include="*.php"`
+
+**核心原则：**
+- ⚠️ 更新公司信息必须检查所有包含公司名称的记录
+- ⚠️ 使用LIKE搜索查找所有包含旧公司名称的记录
+- ⚠️ 查询分类时必须根据业务需求过滤父分类
+- ⚠️ 分类过滤是全局性问题，必须检查所有PHP文件
+- ⚠️ 修改分类查询后必须全面测试
+### 问题10：数据库备份失败
+**原因：** my_menu表不存在，mysqldump默认锁表导致错误
+**解决：** 使用`--skip-lock-tables`和`--force`参数，检查文件大小（>1KB）判断成功
+**脚本：** `backup_database.php`
+**执行：** `php backup_database.php`
+**恢复：** `mysql -u root -p bwicp < bwicp_backup_YYYYMMDD_HHMMSS.sql`
+**⚠️ 备份文件大小应>1KB，否则可能只包含错误信息**
+
+### 问题11：评论审核功能缺失
+**原因：** 提交后立即显示，没有审核流程
+**数据：** comment_level字段：0=待审核，1=已审核
+**解决：**
+- 提交时设置`comment_level = 0`，提示"等待审核"
+- 查询时添加`AND comment_level = 1`，只显示已审核
+- 后台需提供审核功能（待实现）
+**⚠️ 查询评论必须过滤comment_level = 1，避免显示未审核内容**

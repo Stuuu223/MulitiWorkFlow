@@ -24,4 +24,17 @@
 
 # 系统文件
 .DS_Store
-Thumbs.db
+# 测试输出文件
+样式爬取工具/test_output/
+样式爬取工具/test_variants/
+样式爬取工具/themes/
+样式爬取工具/variants/
+数据处理工具/test_*
+数据处理工具/cleaned_data.json
+数据处理工具/test_output.json
+数据处理工具/test_company.json
+数据处理工具/test_data.json
+数据处理工具/validation_report.json
+数据处理工具/processed_data/
+数据处理工具/raw_data/
+*.bak

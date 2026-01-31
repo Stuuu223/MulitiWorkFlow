@@ -1,0 +1,84 @@
+/* 变体4: 瀑布流布局 + 创意多彩 + 大气舒展 + 快速响应 */
+
+
+/* 瀑布流布局 */
+
+/* 瀑布流布局变体 */
+.content-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-auto-rows: 10px;
+    gap: 20px;
+    padding: 20px;
+}
+
+.content-masonry .masonry-item {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    grid-row-end: span 20;
+    transition: all 0.3s ease;
+}
+
+.content-masonry .masonry-item:nth-child(2n) {
+    grid-row-end: span 30;
+}
+
+.content-masonry .masonry-item:nth-child(3n) {
+    grid-row-end: span 25;
+}
+
+.content-masonry .masonry-item:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* 创意多彩 */
+
+/* 创意多彩变体 */
+.style-creative {
+    --radius-sm: 12px 0 12px 0;
+    --radius-md: 20px 4px 20px 4px;
+    --radius-lg: 28px 8px 28px 8px;
+    --shadow-sm: 0 4px 12px rgba(102, 126, 234, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 210, 211, 0.25);
+    --shadow-lg: 0 16px 48px rgba(253, 121, 168, 0.3);
+}
+
+
+/* 大气舒展 */
+
+/* 大气舒展排版 */
+.typo-spacious {
+    --font-size-h1: 2.5rem;
+    --font-size-h2: 2rem;
+    --font-size-h3: 1.5rem;
+    --line-height-base: 1.8;
+    --letter-spacing-base: 0.02em;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
+}
+
+
+/* 快速响应 */
+
+/* 快速响应动画 */
+.anim-fast {
+    --transition-fast: 0.15s ease-out;
+    --transition-base: 0.2s ease-out;
+    --transition-slow: 0.3s ease-out;
+}
+
+
+/* 应用到主容器 */
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+}

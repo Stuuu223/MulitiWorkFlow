@@ -1,0 +1,79 @@
+/* 变体3: 列表布局 + 极简无边 + 现代扁平 + 弹跳效果 */
+
+
+/* 列表布局 */
+
+/* 列表布局变体 */
+.content-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+}
+
+.content-list .list-item {
+    display: flex;
+    align-items: center;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    padding: 16px 24px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.content-list .list-item:hover {
+    background: var(--bg-secondary);
+    padding-left: 32px;
+    box-shadow: var(--shadow-md);
+}
+
+
+/* 极简无边 */
+
+/* 极简无边变体 */
+.style-minimal {
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    border: 1px solid var(--bg-tertiary);
+}
+
+
+/* 现代扁平 */
+
+/* 现代扁平排版 */
+.typo-modern {
+    --font-size-h1: 2.25rem;
+    --font-size-h2: 1.875rem;
+    --font-size-h3: 1.5rem;
+    --line-height-base: 1.6;
+    --letter-spacing-base: 0;
+    --spacing-xs: 6px;
+    --spacing-sm: 12px;
+    --spacing-md: 20px;
+    --spacing-lg: 28px;
+    --spacing-xl: 40px;
+}
+
+
+/* 弹跳效果 */
+
+/* 弹跳动画 */
+.anim-bounce {
+    --transition-fast: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-base: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-slow: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+
+/* 应用到主容器 */
+.main-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+}

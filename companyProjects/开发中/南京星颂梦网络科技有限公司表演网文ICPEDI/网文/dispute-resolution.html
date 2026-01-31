@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纠纷处理 - 南京星颂梦网络科技有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="index.html#performances">网络表演</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html" class="active">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-page" id="contentArea">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-left: 16px; color: #636e72;">加载中...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="index.html">公司介绍</a></li>
+                    <li><a href="index.html#performances">表演内容</a></li>
+                    <li><a href="index.html">平台特色</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>服务支持</h3>
+                <ul>
+                    <li><a href="service-agreement.html">服务协议</a></li>
+                    <li><a href="privacy-policy.html">隐私政策</a></li>
+                    <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                    <li><a href="minor-protection.html">未成年保护</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>电话：13242251671</li>
+                    <li>邮箱：13242251671@163.com</li>
+                    <li>地址：南京市江宁区沧波门北街99号2幢904室</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>外部链接</h3>
+                <ul>
+                    <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                    <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 南京星颂梦网络科技有限公司 版权所有</p>
+                <p><a href="https://beian.miit.gov.cn/" target="_blank">苏ICP备2026004872号-2</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
