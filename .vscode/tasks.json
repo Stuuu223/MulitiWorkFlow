@@ -1,0 +1,1 @@
+{"version": "2.0.0", "tasks": [{"label": "显示项目状态看板", "type": "shell", "command": "python", "args": ["${workspaceFolder}/自动化套皮工具/project_dashboard.py"], "problemMatcher": [], "presentation": {"echo": true, "reveal": "always", "focus": false, "panel": "shared", "showReuseMessage": true, "clear": false}, "group": {"kind": "build", "isDefault": false}}]}

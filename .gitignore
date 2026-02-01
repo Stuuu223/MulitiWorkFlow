@@ -9,6 +9,35 @@
 
 # 漫画zip文件
 *.zip
+!*.config.zip
+
+# 视频文件
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+
+# 数据库文件
+*.sql
+*.sqlite
+*.db
+
+# 字体文件
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# 数据文件
+*.dat
+*.xdb
+
+# 压缩包和归档文件
+*.tar
+*.tar.gz
+*.7z
+*.rar
 
 # 漫画目录
 **/深圳市晓悟智能有限公司--动漫版权/**
@@ -18,6 +47,9 @@
 *.temp
 .Temp/
 .WeDrive
+
+# 项目文件（不推送到 GitHub）
+companyProjects/
 
 # 日志文件
 *.log

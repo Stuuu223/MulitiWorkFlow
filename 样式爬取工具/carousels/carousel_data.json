@@ -1,0 +1,43 @@
+{
+  "theme": "暖色调",
+  "project": "南京星颂梦网络科技有限公司",
+  "carousel_count": 3,
+  "carousels": [
+    {
+      "title": "欣赏精彩演出艺术",
+      "subtitle": "感受演出文化的独特魅力，体验演出表演的视觉盛宴",
+      "gradient": "linear-gradient(135deg, #e17055 0%, #fdcb6e 100%)",
+      "primary_color": "#e17055",
+      "secondary_color": "#fdcb6e",
+      "accent_color": "#d63031",
+      "keyword": "演出",
+      "cta_text": "立即观看",
+      "cta_url": "#videos"
+    },
+    {
+      "title": "欣赏精彩舞台艺术",
+      "subtitle": "感受舞台文化的独特魅力，体验舞台表演的视觉盛宴",
+      "gradient": "linear-gradient(135deg, #e17055 0%, #fdcb6e 100%)",
+      "primary_color": "#e17055",
+      "secondary_color": "#fdcb6e",
+      "accent_color": "#d63031",
+      "keyword": "舞台",
+      "cta_text": "立即观看",
+      "cta_url": "#videos"
+    },
+    {
+      "title": "欣赏精彩灯光艺术",
+      "subtitle": "感受灯光文化的独特魅力，体验灯光表演的视觉盛宴",
+      "gradient": "linear-gradient(135deg, #e17055 0%, #fdcb6e 100%)",
+      "primary_color": "#e17055",
+      "secondary_color": "#fdcb6e",
+      "accent_color": "#d63031",
+      "keyword": "灯光",
+      "cta_text": "立即观看",
+      "cta_url": "#videos"
+    }
+  ],
+  "html": "<!-- 轮播图组件 -->\n<div class=\"carousel\">\n    <div class=\"carousel-inner\">\n        <div class=\"carousel-item\">\n            <div class=\"carousel-content\">\n                <h1>欣赏精彩演出艺术</h1>\n                <p>感受演出文化的独特魅力，体验演出表演的视觉盛宴</p>\n                <div class=\"cta-group\">\n                    <a href=\"#videos\" class=\"btn btn-primary\">立即观看</a>\n                    <a href=\"#about\" class=\"btn btn-secondary\">了解更多</a>\n                </div>\n            </div>\n        </div>\n        <div class=\"carousel-item\">\n            <div class=\"carousel-content\">\n                <h1>欣赏精彩舞台艺术</h1>\n                <p>感受舞台文化的独特魅力，体验舞台表演的视觉盛宴</p>\n                <div class=\"cta-group\">\n                    <a href=\"#videos\" class=\"btn btn-primary\">立即观看</a>\n                    <a href=\"#about\" class=\"btn btn-secondary\">了解更多</a>\n                </div>\n            </div>\n        </div>\n        <div class=\"carousel-item\">\n            <div class=\"carousel-content\">\n                <h1>欣赏精彩灯光艺术</h1>\n                <p>感受灯光文化的独特魅力，体验灯光表演的视觉盛宴</p>\n                <div class=\"cta-group\">\n                    <a href=\"#videos\" class=\"btn btn-primary\">立即观看</a>\n                    <a href=\"#about\" class=\"btn btn-secondary\">了解更多</a>\n                </div>\n            </div>\n        </div>\n    </div>\n    <button class=\"carousel-control prev\">&#10094;</button>\n    <button class=\"carousel-control next\">&#10095;</button>\n    <div class=\"carousel-indicators\"><button class=\"indicator active\"></button><button class=\"indicator\"></button><button class=\"indicator\"></button>\n    </div>\n</div>",
+  "css": "\n/* 轮播图样式 - 暖色调主题 */\n.carousel {\n    position: relative;\n    width: 100%;\n    height: 500px;\n    overflow: hidden;\n    background: linear-gradient(135deg, #e17055 0%, #fdcb6e 100%);\n    border-radius: 20px;\n    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);\n}\n\n.carousel-inner {\n    position: relative;\n    width: 100%;\n    height: 100%;\n    display: flex;\n    transition: transform 0.5s ease-in-out;\n}\n\n.carousel-item {\n    min-width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    padding: 40px 60px;\n    box-sizing: border-box;\n    position: relative;\n}\n\n.carousel-item::before {\n    content: '';\n    position: absolute;\n    top: 0;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    background: rgba(0, 0, 0, 0.1);\n    z-index: 1;\n}\n\n.carousel-content {\n    position: relative;\n    z-index: 2;\n    max-width: 800px;\n    text-align: center;\n    color: white;\n    animation: fadeInUp 0.8s ease-out;\n}\n\n.carousel-content h1 {\n    font-size: 3rem;\n    font-weight: 700;\n    margin-bottom: 20px;\n    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);\n}\n\n.carousel-content p {\n    font-size: 1.5rem;\n    margin-bottom: 30px;\n    opacity: 0.95;\n    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);\n}\n\n.carousel-content .cta-group {\n    display: flex;\n    gap: 20px;\n    justify-content: center;\n}\n\n.carousel-content .btn {\n    padding: 16px 32px;\n    font-size: 1.1rem;\n    font-weight: 600;\n    border-radius: 50px;\n    border: none;\n    cursor: pointer;\n    transition: all 0.3s ease;\n    text-decoration: none;\n    display: inline-block;\n}\n\n.carousel-content .btn-primary {\n    background: white;\n    color: #e17055;\n}\n\n.carousel-content .btn-primary:hover {\n    background: #fdcb6e;\n    color: white;\n    transform: translateY(-2px);\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);\n}\n\n.carousel-content .btn-secondary {\n    background: rgba(255, 255, 255, 0.2);\n    color: white;\n    border: 2px solid white;\n}\n\n.carousel-content .btn-secondary:hover {\n    background: white;\n    color: #e17055;\n    transform: translateY(-2px);\n}\n\n.carousel-control {\n    position: absolute;\n    top: 50%;\n    transform: translateY(-50%);\n    width: 50px;\n    height: 50px;\n    background: rgba(255, 255, 255, 0.3);\n    border: none;\n    border-radius: 50%;\n    color: white;\n    font-size: 24px;\n    cursor: pointer;\n    z-index: 3;\n    transition: all 0.3s ease;\n}\n\n.carousel-control:hover {\n    background: rgba(255, 255, 255, 0.5);\n    transform: translateY(-50%) scale(1.1);\n}\n\n.carousel-control.prev {\n    left: 20px;\n}\n\n.carousel-control.next {\n    right: 20px;\n}\n\n.carousel-indicators {\n    position: absolute;\n    bottom: 20px;\n    left: 50%;\n    transform: translateX(-50%);\n    display: flex;\n    gap: 10px;\n    z-index: 3;\n}\n\n.indicator {\n    width: 12px;\n    height: 12px;\n    border-radius: 50%;\n    background: rgba(255, 255, 255, 0.5);\n    border: none;\n    cursor: pointer;\n    transition: all 0.3s ease;\n}\n\n.indicator.active {\n    background: white;\n    width: 30px;\n    border-radius: 6px;\n}\n\n.indicator:hover {\n    background: rgba(255, 255, 255, 0.8);\n}\n\n@keyframes fadeInUp {\n    from {\n        opacity: 0;\n        transform: translateY(30px);\n    }\n    to {\n        opacity: 1;\n        transform: translateY(0);\n    }\n}\n\n@media (max-width: 768px) {\n    .carousel {\n        height: 400px;\n    }\n    .carousel-item {\n        padding: 20px 30px;\n    }\n    .carousel-content h1 {\n        font-size: 2rem;\n    }\n    .carousel-content p {\n        font-size: 1.2rem;\n    }\n    .carousel-content .cta-group {\n        flex-direction: column;\n    }\n    .carousel-content .btn {\n        padding: 12px 24px;\n        font-size: 1rem;\n    }\n}\n",
+  "js": "\n// 轮播图功能\nlet currentSlide = 0;\nconst slides = document.querySelectorAll('.carousel-item');\nconst indicators = document.querySelectorAll('.indicator');\nlet autoPlayInterval;\n\nfunction showSlide(index) {\n    const inner = document.querySelector('.carousel-inner');\n    inner.style.transform = `translateX(-${index * 100}%)`;\n    \n    indicators.forEach((ind, i) => {\n        ind.classList.toggle('active', i === index);\n    });\n    \n    currentSlide = index;\n}\n\nfunction nextSlide() {\n    currentSlide = (currentSlide + 1) % slides.length;\n    showSlide(currentSlide);\n}\n\nfunction prevSlide() {\n    currentSlide = (currentSlide - 1 + slides.length) % slides.length;\n    showSlide(currentSlide);\n}\n\nfunction startAutoPlay() {\n    autoPlayInterval = setInterval(nextSlide, 5000);\n}\n\nfunction stopAutoPlay() {\n    clearInterval(autoPlayInterval);\n}\n\n// 事件监听\ndocument.querySelector('.carousel-control.next').addEventListener('click', () => {\n    nextSlide();\n    stopAutoPlay();\n    startAutoPlay();\n});\n\ndocument.querySelector('.carousel-control.prev').addEventListener('click', () => {\n    prevSlide();\n    stopAutoPlay();\n    startAutoPlay();\n});\n\nindicators.forEach((ind, index) => {\n    ind.addEventListener('click', () => {\n        showSlide(index);\n        stopAutoPlay();\n        startAutoPlay();\n    });\n});\n\n// 鼠标悬停暂停自动播放\nconst carousel = document.querySelector('.carousel');\ncarousel.addEventListener('mouseenter', stopAutoPlay);\ncarousel.addEventListener('mouseleave', startAutoPlay);\n\n// 启动自动播放\nstartAutoPlay();\n"
+}

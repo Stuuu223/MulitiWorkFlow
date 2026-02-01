@@ -1,0 +1,54 @@
+{
+  "source_dir": "E:/MulitiWorkFlow/companyProjects/开发中/源项目文件夹",
+  "target_dir": "E:/MulitiWorkFlow/companyProjects/开发中/目标项目文件夹",
+  "company": {
+    "name": "目标公司名称",
+    "icp_number": "备案号",
+    "address": "公司地址",
+    "phone": "联系电话",
+    "email": "电子邮箱"
+  },
+  "domain": "新域名"
+}
+
+/*
+─────────────────────────────────────────
+只需要填上面的基本信息就行，其他自动处理
+─────────────────────────────────────────
+
+【必填字段说明】
+- source_dir: 源项目路径（原始网站）
+- target_dir: 目标项目路径（新网站）
+- company.name: 新公司名称
+- company.icp_number: 备案号（如：苏ICP备2026004872号-1）
+- company.address: 公司地址
+- company.phone: 联系电话
+- company.email: 电子邮箱
+- domain: 新域名（如：xingsongmeng.top）
+
+【自动处理】
+✅ 旧公司名称自动替换（包含最常见的5个）
+✅ Logo和Favicon自动复制
+✅ SQL字段自动修复（decimal、user_id）
+✅ 数据库配置自动更新
+✅ ICP备案链接自动设置为 https://beian.miit.gov.cn
+
+【使用方法】
+1. 复制这个文件，重命名为 xxx_config.json
+2. 修改上面的必填字段
+3. 运行：python reskin_tool.py xxx_config.json
+
+【示例】
+{
+  "source_dir": "E:/MulitiWorkFlow/companyProjects/开发中/南京星颂梦网络科技有限公司表演网文ICPEDI/ICPEDI",
+  "target_dir": "E:/MulitiWorkFlow/companyProjects/开发中/南京星颂梦网络科技有限公司/xingsongmeng.top",
+  "company": {
+    "name": "南京星颂梦网络科技有限公司",
+    "icp_number": "苏ICP备2026004872号-1",
+    "address": "南京市江宁区沧波门北街99号2幢904室",
+    "phone": "13242251671",
+    "email": "13242251671@163.com"
+  },
+  "domain": "xingsongmeng.top"
+}
+*/

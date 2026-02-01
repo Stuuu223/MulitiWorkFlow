@@ -1,6 +1,6 @@
 # 数据处理工具使用说明
 
-本工具用于清洗数据、替换公司信息、验证数据完整性。
+本工具用于清洗数据、替换公司信息、验证数据完整性、以及网站套皮自动化。
 
 ---
 
@@ -8,15 +8,110 @@
 
 | 工具 | 功能 | 状态 |
 |------|------|------|
+| `reskin_tool.py` | 网站套皮自动化 | ✅ 已完成 |
 | `replace-company.py` | 替换公司信息 | ✅ 已完成 |
 | `clean-data.py` | 清洗数据 | ✅ 已完成 |
 | `validate-data.py` | 验证数据 | ✅ 已完成 |
 
 ---
 
-## 🚀 使用方法
+## 🚀 网站套皮工具 (reskin_tool.py)
 
-### 1. 替换公司信息
+### 功能说明
+
+自动完成网站套皮的所有操作，包括：
+- 替换 Logo 和 Favicon
+- 更新主站配置文件
+- 更新数据库配置文件
+- 更新 SQL 数据库文件中的公司信息
+- 生成套皮完成报告
+
+### 使用方法
+
+**命令**：
+```bash
+cd E:\MulitiWorkFlow\数据处理工具
+python reskin_tool.py <config_file>
+```
+
+**配置文件格式** (`xingsongmeng_config.json`)：
+```json
+{
+  "source_dir": "E:/MulitiWorkFlow/companyProjects/开发中/南京星颂梦网络科技有限公司表演网文ICPEDI/ICPEDI",
+  "target_dir": "E:/MulitiWorkFlow/companyProjects/开发中/南京星颂梦网络科技有限公司/xingsongmeng.top",
+  "company": {
+    "name": "南京星颂梦网络科技有限公司",
+    "icp_number": "苏ICP备2026004872号-1",
+    "icp_url": "https://beian.miit.gov.cn/",
+    "address": "南京市江宁区沧波门北街99号2幢904室",
+    "phone": "13242251671",
+    "email": "13242251671@163.com"
+  },
+  "domain": "xingsongmeng.top",
+  "icp_db_name": "xingsongmeng_icp",
+  "edi_db_name": "xingsongmeng_edi",
+  "icp_db_user": "xingsongmeng_icp",
+  "icp_db_pass": "Bt.net22#",
+  "edi_db_user": "xingsongmeng_edi",
+  "edi_db_pass": "Bt.net22#",
+  "logo_path": "E:/MulitiWorkFlow/companyProjects/开发中/南京星颂梦网络科技有限公司表演网文ICPEDI/ICPEDI/logo.png",
+  "favicon_path": "E:/MulitiWorkFlow/companyProjects/开发中/南京星颂梦网络科技有限公司表演网文ICPEDI/ICPEDI/favicon.ico"
+}
+```
+
+### 重要说明
+
+⚠️ **时间戳处理**：
+- 本工具**不再更新数据库时间戳**
+- 复杂的数据更新逻辑容易将时间戳错误插入到其他字段，导致数据破坏
+- 如需更新时间戳，请在部署后执行 `site/data/update_timestamps.php` 脚本
+
+⚠️ **旧公司名称替换**：
+- 工具会自动替换以下旧公司名称：
+  - 南京时势斯讯网络科技有限公司
+  - 南京三三信息技术有限公司
+  - 南京三三信息科技有限公司
+  - 四川千路文化传媒有限公司
+  - 千路传媒
+- 如需添加更多旧公司名称，请修改 `reskin_tool.py` 中的 `old_company_names` 列表
+
+### 示例
+
+```bash
+# 创建示例配置
+python reskin_tool.py --test
+
+# 执行套皮
+python reskin_tool.py xingsongmeng_config.json
+```
+
+### 输出示例
+
+```
+🚀 开始套皮操作...
+📁 源项目: E:\MulitiWorkFlow\companyProjects\开发中\南京星颂梦网络科技有限公司表演网文ICPEDI\ICPEDI
+📁 目标项目: E:\MulitiWorkFlow\companyProjects\开发中\南京星颂梦网络科技有限公司\xingsongmeng.top
+🏢 公司: 南京星颂梦网络科技有限公司
+🌐 域名: xingsongmeng.top
+✅ Logo已替换（根目录）
+✅ Logo已替换（site目录）
+✅ Logo已替换（site/shop目录）
+✅ Favicon已替换（根目录）
+✅ Favicon已替换（site目录）
+✅ Favicon已替换（site/shop目录）
+✅ 主站配置文件已更新
+✅ 主站数据库配置文件已更新
+✅ 商城配置文件已更新
+✅ ICP数据库已更新
+✅ EDI数据库已更新
+⚠️ 时间戳未更新（使用原数据时间戳）
+💡 如需更新时间戳，请在部署后执行 PHP 脚本: data/update_timestamps.php
+✅ 套皮操作完成！
+```
+
+---
+
+## 🚀 替换公司信息 (replace-company.py)
 
 批量替换数据中的公司名称、联系方式等信息。
 
@@ -215,6 +310,27 @@ mysql -u root -p bwicp < zbj_data.sql
 
 ## ⚙️ 配置选项
 
+### reskin_tool.py 配置
+
+| 字段 | 类型 | 说明 | 必填 |
+|------|------|------|------|
+| source_dir | string | 源项目目录 | 是 |
+| target_dir | string | 目标项目目录 | 是 |
+| company.name | string | 公司名称 | 是 |
+| company.icp_number | string | 备案号 | 是 |
+| company.address | string | 公司地址 | 是 |
+| company.phone | string | 电话 | 是 |
+| company.email | string | 邮箱 | 是 |
+| domain | string | 域名 | 是 |
+| icp_db_name | string | ICP数据库名称 | 是 |
+| edi_db_name | string | EDI数据库名称 | 是 |
+| icp_db_user | string | ICP数据库用户名 | 是 |
+| icp_db_pass | string | ICP数据库密码 | 是 |
+| edi_db_user | string | EDI数据库用户名 | 是 |
+| edi_db_pass | string | EDI数据库密码 | 是 |
+| logo_path | string | Logo文件路径 | 否 |
+| favicon_path | string | Favicon文件路径 | 否 |
+
 ### replace-company.py 配置
 
 | 字段 | 类型 | 说明 | 必填 |
@@ -253,6 +369,29 @@ mysql -u root -p bwicp < zbj_data.sql
 
 ## ⚠️ 注意事项
 
+### 网站套皮工具
+
+1. **数据库备份**
+   - 在执行套皮前务必备份原始数据库
+   - 确保可以回滚到原始状态
+
+2. **旧公司名称替换**
+   - 工具默认替换5个常见旧公司名称
+   - 如遇其他旧公司名称，请修改 `reskin_tool.py` 中的 `old_company_names` 列表
+   - 建议在套皮后手动检查 SQL 文件，确认所有旧公司名称已替换
+
+3. **时间戳处理**
+   - 工具**不再更新数据库时间戳**
+   - 避免因复杂的数据更新逻辑导致数据破坏
+   - 如需更新时间戳，请使用 `site/data/update_timestamps.php` 脚本
+
+4. **部署验证**
+   - 套皮完成后建议在本地测试所有功能
+   - 检查所有页面是否显示正确的公司信息
+   - 验证数据库连接是否正常
+
+### 数据处理工具
+
 1. **数据备份**
    - 处理前务必备份原始数据
    - 使用不同的输出目录
@@ -273,7 +412,37 @@ mysql -u root -p bwicp < zbj_data.sql
 
 ## 🐛 常见问题
 
-### Q1: 替换公司信息后，发现还有旧公司名称
+### 网站套皮工具相关
+
+#### Q1: 套皮后网站仍显示旧公司名称
+A: 检查：
+- SQL 文件中是否还有旧公司名称（使用搜索功能查找）
+- 配置文件中的 `old_company_names` 是否包含所有旧公司名称
+- 是否有页面缓存，尝试清除缓存
+- 检查 PHP 代码中是否硬编码了公司信息
+
+#### Q2: 数据库导入失败，提示字段类型错误
+A: 可能原因：
+- `dsc_users` 表的 `user_id` 字段类型问题（mediumint 改为 int）
+- SQL 文件中有错误的 decimal 定义（如 decimal(10,1769562000)）
+- 检查并修复 SQL 文件中的字段定义
+
+#### Q3: 为什么不更新时间戳？
+A: 原因：
+- 复杂的数据更新逻辑容易出错
+- 可能将时间戳错误插入到其他字段（如 money_paid 变成 1769563800.00）
+- 建议使用 PHP 脚本在部署后更新时间戳
+
+#### Q4: 部署后如何更新时间戳？
+A: 执行：
+```bash
+cd site/data
+php update_timestamps.php
+```
+
+### 数据处理工具相关
+
+#### Q1: 替换公司信息后，发现还有旧公司名称
 A: 检查：
 - `old_companies` 是否包含所有旧公司名称
 - 是否有大小写不同的变体
@@ -383,7 +552,13 @@ done
 
 ## 📝 更新日志
 
+### 2026-02-01
+- ✅ 修复 reskin_tool.py：移除时间戳更新逻辑，避免数据破坏
+- ✅ 增强 reskin_tool.py：增加5个常见旧公司名称替换
+- ✅ 更新文档：添加套皮工具使用说明和注意事项
+
 ### 2026-01-31
+- ✅ 创建reskin_tool.py
 - ✅ 创建replace-company.py
 - ✅ 创建clean-data.py
 - ✅ 创建validate-data.py

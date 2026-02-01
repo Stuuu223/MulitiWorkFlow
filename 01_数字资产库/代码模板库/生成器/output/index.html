@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广州旺柴网络科技有限公司</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="carousel_theme.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="Logo" class="logo">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="#performances">动漫网文</a></li>
+                <li><a href="service-agreement.html">服务协议</a></li>
+                <li><a href="privacy-policy.html">隐私政策</a></li>
+                <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                <li><a href="minor-protection.html">未成年保护</a></li>
+                <li><a href="recharge-center.html">充值中心</a></li>
+            </ul>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-primary">登录</a>
+                <a href="register.html" class="btn btn-secondary">注册</a>
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="displayUsername"></span>
+                <button class="btn btn-logout" onclick="logout()">退出</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-layout">
+                <!-- 左侧主要内容 -->
+                <div class="main-column">
+                    <!-- 轮播图 -->
+                    <div class="carousel" tabindex="0">
+                        <div class="carousel-decoration"></div>
+                        <div class="carousel-decoration"></div>
+                        <div class="carousel-progress"></div>
+                        <div class="carousel-floating-card"></div>
+                        <div class="carousel-floating-card"></div>
+                        <div class="carousel-touch-hint">← 滑动切换 →</div>
+                        <div class="carousel-keyboard-hint">← → 切换 | 空格 暂停</div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item">
+                                <div class="carousel-content">
+                                    <h1>欢迎来到广州旺柴网络科技有限公司动漫网文平台</h1>
+                                    <p>欣赏精彩动漫表演艺术，感受传统文化魅力</p>
+                                    <div class="cta-group">
+                                        <a href="#performances" class="btn btn-primary">立即观看</a>
+                                        <a href="#about" class="btn btn-secondary">了解更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="carousel-content">
+                                    <h1>传承传统音乐文化</h1>
+                                    <p>手风琴、芦笙、葫芦丝等精彩表演</p>
+                                    <div class="cta-group">
+                                        <a href="#performances" class="btn btn-primary">立即观看</a>
+                                        <a href="#about" class="btn btn-secondary">了解更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <div class="carousel-content">
+                                    <h1>专业演奏家倾情演绎</h1>
+                                    <p>精彩作品展示</p>
+                                    <div class="cta-group">
+                                        <a href="#performances" class="btn btn-primary">立即观看</a>
+                                        <a href="#about" class="btn btn-secondary">了解更多</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control prev" aria-label="上一张">&#10094;</button>
+                        <button class="carousel-control next" aria-label="下一张">&#10095;</button>
+                        <div class="carousel-indicators">
+                            <button class="indicator active" aria-label="第1张"></button>
+                            <button class="indicator" aria-label="第2张"></button>
+                            <button class="indicator" aria-label="第3张"></button>
+                        </div>
+                        <button class="carousel-pause" aria-label="暂停播放">❚❚</button>
+                    </div>
+
+                    <!-- 欢迎横幅 -->
+                    <div class="welcome-banner">
+                        <h1>发现精彩表演艺术</h1>
+                        <p>汇集优秀演奏家作品，传承和弘扬传统文化</p>
+                        <a href="#performances" class="btn btn-primary btn-large">浏览全部</a>
+                    </div>
+
+                    <!-- 统计数据 -->
+                    <section class="stats-grid">
+                        <div class="stat-card">
+                            <h3>0</h3>
+                            <p>精彩视频</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>3</h3>
+                            <p>动漫网文类别</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>3</h3>
+                            <p>专业演奏家</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>100%</h3>
+                            <p>原创内容</p>
+                        </div>
+                    </section>
+
+                    <!-- 网络表演栏目 -->
+                    <section class="section-block" id="performances">
+                        <div class="section-header">
+                            <h2 class="section-title">🎵 动漫网文</h2>
+                        </div>
+                        <div class="video-grid">
+
+                        </div>
+                    </section>
+
+                    <!-- 平台优势 -->
+                    <section class="section-block">
+                        <div class="section-header">
+                            <h2 class="section-title">✨ 平台优势</h2>
+                        </div>
+                        <div class="features-grid">
+                            <div class="feature-card feature-card-1">
+                                <div class="feature-badge">01</div>
+                                <div class="feature-icon">🎵</div>
+                                <h3>匠心演奏</h3>
+                                <p>传承千年民族音乐精髓，用心灵诠释每一个音符</p>
+                            </div>
+                            <div class="feature-card feature-card-2">
+                                <div class="feature-badge">02</div>
+                                <div class="feature-icon">🌟</div>
+                                <h3>独家创作</h3>
+                                <p>每一段旋律都独一无二，只为懂音乐的您而作</p>
+                            </div>
+                            <div class="feature-card feature-card-3">
+                                <div class="feature-badge">03</div>
+                                <div class="feature-icon">🎬</div>
+                                <h3>影院级画质</h3>
+                                <p>4K超高清录制，捕捉每一个演奏细节</p>
+                            </div>
+                            <div class="feature-card feature-card-4">
+                                <div class="feature-badge">04</div>
+                                <div class="feature-icon">📱</div>
+                                <h3>随时畅享</h3>
+                                <p>打破时空限制，想听就听</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 右侧边栏 -->
+                <div class="sidebar">
+                    <div class="sidebar-widget">
+                        <h3>🔥 热门排行</h3>
+                        <ul class="hot-list">
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="index.html">公司介绍</a></li>
+                    <li><a href="#performances">动漫网文内容</a></li>
+                    <li><a href="index.html">平台特色</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>服务支持</h3>
+                <ul>
+                    <li><a href="service-agreement.html">服务协议</a></li>
+                    <li><a href="privacy-policy.html">隐私政策</a></li>
+                    <li><a href="dispute-resolution.html">纠纷处理</a></li>
+                    <li><a href="minor-protection.html">未成年保护</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <ul>
+                    <li>电话：15113192138</li>
+                    <li>邮箱：15113192138@163.com</li>
+                    <li>地址：广州市番禺区南村镇万博一路101号中北科创中心16层1605</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>外部链接</h3>
+                <ul>
+                    <li><a href="https://jbts.mct.gov.cn/" target="_blank">12318举报平台</a></li>
+                    <li><a href="https://zwfw.mct.gov.cn/wycx/whscjydw/" target="_blank">文化市场查询</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 广州旺柴网络科技有限公司 版权所有</p>
+                <p><a href="https://beian.miit.gov.cn/" target="_blank">粤ICP备2025441617号-1</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

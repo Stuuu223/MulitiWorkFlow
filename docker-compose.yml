@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # 数据库服务
+  mysql:
+    image: mysql:5.7
+    container_name: workflow_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: workflow
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./companyProjects:/var/www/projects
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - workflow_network
+
+  # Redis 服务
+  redis:
+    image: redis:alpine
+    container_name: workflow_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - workflow_network
+
+  # Nginx 反向代理
+  nginx:
+    image: nginx:alpine
+    container_name: workflow_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./companyProjects:/var/www/projects
+    depends_on:
+      - php
+    networks:
+      - workflow_network
+
+  # PHP 服务
+  php:
+    build:
+      context: ./php
+      dockerfile: Dockerfile
+    container_name: workflow_php
+    restart: always
+    volumes:
+      - ./companyProjects:/var/www/projects
+    ports:
+      - "9000:9000"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - workflow_network
+
+volumes:
+  mysql_data:
+
+networks:
+  workflow_network:
+    driver: bridge
